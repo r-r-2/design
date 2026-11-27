@@ -1,0 +1,41 @@
+/* ---- 3D viewer ----
+   A full-screen canvas with one row of controls at the top and one at the bottom. Add is-fixed to pin a bar to the screen;
+   without it, bars sit inside their .rm-stage (handy for previews and embeds). */
+.rm-stage { position: relative; overflow: hidden; background: var(--rm-haze); min-height: 320px; }
+.rm-stage.is-full { position: fixed; inset: 0; }
+.rm-stage canvas, .rm-stage > .rm-backdrop { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; touch-action: none; }
+
+.rm-topbar { position: absolute; top: var(--rm-layout-top); left: var(--rm-layout-edge); right: var(--rm-layout-edge); height: var(--rm-layout-tap);
+  display: flex; align-items: center; gap: var(--rm-space-2); pointer-events: none; }
+.rm-topbar > * { pointer-events: auto; }
+.rm-topbar > .rm-push { margin-left: auto; }
+.rm-place-name { font: 500 var(--rm-size-control)/var(--rm-leading-snug) var(--rm-font-serif); color: var(--rm-ink); text-decoration: none; padding: 10px 0;
+  text-shadow: 0 0 12px var(--rm-glass), 0 0 2px var(--rm-glass); }
+.rm-place-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rm-where { position: absolute; left: 50%; transform: translateX(-50%); font: 500 var(--rm-size-control)/var(--rm-leading-snug) var(--rm-font-serif);
+  text-shadow: 0 0 12px var(--rm-glass), 0 0 2px var(--rm-glass); white-space: nowrap; pointer-events: none; }
+
+.rm-bottombar { position: absolute; left: 0; right: 0; bottom: var(--rm-layout-bottom); display: flex; flex-direction: column; align-items: center;
+  gap: var(--rm-space-2); pointer-events: none; }
+.rm-bottombar > * { pointer-events: auto; }
+
+/* Walkthrough: one slim bar with the room, pause and next, and a progress line */
+.rm-tourbar { position: absolute; left: var(--rm-layout-edge); right: var(--rm-layout-edge); bottom: var(--rm-layout-bottom); max-width: var(--rm-layout-sheet);
+  margin: 0 auto; height: var(--rm-layout-bar); padding: 0 var(--rm-space-2); border-radius: var(--rm-radius-pill); background: var(--rm-glass);
+  display: flex; align-items: center; gap: var(--rm-space-2); overflow: hidden; }
+.rm-tour-room { flex: 1; min-width: 0; padding: var(--rm-space-2) 6px; font: 500 var(--rm-size-body)/var(--rm-leading-snug) var(--rm-font-serif);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-tour-room small { font: 400 var(--rm-size-caption) var(--rm-font-ui); color: var(--rm-muted); margin-left: 6px; }
+.rm-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--rm-accent); transform-origin: left;
+  transform: scaleX(var(--rm-p, 0)); }
+
+.rm-topbar.is-fixed, .rm-bottombar.is-fixed, .rm-tourbar.is-fixed { position: fixed; }
+
+/* Loading: the place name, and one short line at a time fading through (they rotate on their own in CSS) */
+.rm-loader { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: var(--rm-space-2); background: var(--rm-haze); }
+.rm-loader.is-fixed { position: fixed; }
+.rm-quips { position: relative; height: 1.6em; margin: 0; font-size: var(--rm-size-small); color: var(--rm-accent); }
+.rm-quips span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; opacity: 0;
+  animation: rm-quip var(--rm-motion-quips) var(--rm-motion-ease) infinite; }
+@keyframes rm-quip { 0% { opacity: 0; } 2%, 12% { opacity: 1; } 14.3%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rm-quips span:first-child { opacity: 1; animation: none; } }

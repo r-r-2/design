@@ -1,0 +1,28 @@
+<!--
+name: Page
+group: Layout
+summary: The page skeleton for the site's own pages: back link, title, lede, content, footer, in one 960px column.
+preview: code-only
+rules:
+- Put class="rm" on <html> and load the pinned brand.css.
+- One rm-h1 per page. Section headings are rm-h2.
+- The front page has no back link. Every other page starts with one rm-crumb back to the list.
+-->
+<!doctype html>
+<html lang="en" class="rm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A city flat · Rooms</title>
+  <link rel="stylesheet" href="https://design.rr2.dev/rooms/v1/brand.css">
+</head>
+<body>
+  <main class="rm-wrap">
+    <a class="rm-crumb" href="../">Rooms</a>
+    <h1 class="rm-h1">A city flat</h1>
+    <p class="rm-lede">A one-bedroom flat, rebuilt in 3D from a phone scan.</p>
+    <!-- content -->
+    <footer class="rm-footer"><p>Modelled from phone scans.</p><p>Made by a person</p></footer>
+  </main>
+</body>
+</html>

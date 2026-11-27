@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" class="pb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms design system v1.0.0 — design.rr2.dev</title>
+<meta name="description" content="Dawn haze, teak ink and one film-orange line, for walking through 3D rooms on a phone. Used by rooms.rr2.dev.">
+<meta name="check-ignore" content="many-primary">
+<link rel="alternate" type="text/markdown" href="/rooms/v1/DESIGN.md" title="DESIGN.md">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/personal/v1/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/personal/v1/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/personal/v1/brand.css">
+<link rel="stylesheet" href="/hub.css">
+<script>try{var t=localStorage.getItem('pb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/rooms/v1/brand.css">
+</head>
+<body class="sg-wide">
+<a class="sg-skip" href="#main">Skip to content</a><div class="pb-top"><header class="pb-nav"><div class="pb-logo"><a href="https://rr2.dev" aria-label="rr2.dev"><img class="pb-ico" src="/personal/v1/assets/avatar.webp" width="24" height="24" alt=""><span class="pb-root">rr2.dev</span></a><span class="pb-slash">/</span><a class="sg-crumb-link" href="/">design</a><details class="sg-switch"><summary aria-label="Switch design system, current: Rooms">Rooms <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></summary><ul class="sg-switch-list"><li><a href="/personal/"><span class="sg-dot" style="background:var(--pb-raspberry)"></span><span><b>Personal brand</b><small>v1 · stable</small></span></a></li><li><a href="/rooms/" aria-current=page><span class="sg-dot" style="background:var(--rm-accent)"></span><span><b>Rooms</b><small>v1 · stable</small></span></a></li><li><a href="/"><span class="sg-dot"></span><span><b>All systems</b></span></a></li></ul></details></div><button class="pb-toggle" type="button" aria-label="Switch light or dark theme" onclick="var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('pb-theme',r.dataset.theme)}catch(e){}"><svg class="pb-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="pb-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button></header></div>
+
+<div class="sg-layout">
+  <nav class="sg-side" aria-label="On this page">
+    <ul>
+      <li class="sg-navgroup">Start</li>
+      <li><a href="#agents">Use with an agent</a></li>
+      <li class="sg-navgroup">Foundations</li>
+      <li><a href="#colour">Colour</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#space">Space and shape</a></li>
+      <li class="sg-navgroup">Text</li><li><a href="#c-type">Type</a></li><li class="sg-navgroup">Layout</li><li><a href="#c-page">Page</a></li><li><a href="#c-note">Note and footer</a></li><li class="sg-navgroup">Actions</li><li><a href="#c-button">Button</a></li><li><a href="#c-round">Round button</a></li><li><a href="#c-pill">Pill</a></li><li class="sg-navgroup">Content</li><li><a href="#c-place">Place row</a></li><li><a href="#c-hero">Place hero</a></li><li><a href="#c-rooms">Room grid</a></li><li class="sg-navgroup">Forms</li><li><a href="#c-switch">Switch</a></li><li><a href="#c-times">Time of day</a></li><li class="sg-navgroup">Navigation</li><li><a href="#c-crumb">Back link</a></li><li><a href="#c-seg">View switch</a></li><li><a href="#c-topbar">Top bar</a></li><li><a href="#c-tourbar">Walkthrough bar</a></li><li><a href="#c-menu">Menu</a></li><li class="sg-navgroup">Feedback</li><li><a href="#c-sheet">Sheet</a></li><li class="sg-navgroup">Signature</li><li><a href="#c-loader">Loading line</a></li>
+    </ul>
+  </nav>
+
+  <main class="sg-main" id="main">
+    <details class="sg-jump"><summary>Jump to</summary><ul><li class="sg-navgroup">Start</li><li><a href="#agents">Use with an agent</a></li><li class="sg-navgroup">Foundations</li><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and shape</a></li><li class="sg-navgroup">Text</li><li><a href="#c-type">Type</a></li><li class="sg-navgroup">Layout</li><li><a href="#c-page">Page</a></li><li><a href="#c-note">Note and footer</a></li><li class="sg-navgroup">Actions</li><li><a href="#c-button">Button</a></li><li><a href="#c-round">Round button</a></li><li><a href="#c-pill">Pill</a></li><li class="sg-navgroup">Content</li><li><a href="#c-place">Place row</a></li><li><a href="#c-hero">Place hero</a></li><li><a href="#c-rooms">Room grid</a></li><li class="sg-navgroup">Forms</li><li><a href="#c-switch">Switch</a></li><li><a href="#c-times">Time of day</a></li><li class="sg-navgroup">Navigation</li><li><a href="#c-crumb">Back link</a></li><li><a href="#c-seg">View switch</a></li><li><a href="#c-topbar">Top bar</a></li><li><a href="#c-tourbar">Walkthrough bar</a></li><li><a href="#c-menu">Menu</a></li><li class="sg-navgroup">Feedback</li><li><a href="#c-sheet">Sheet</a></li><li class="sg-navgroup">Signature</li><li><a href="#c-loader">Loading line</a></li></ul></details>
+    <p class="pb-label">Design system</p>
+    <h1 class="pb-h1 sg-title">Rooms</h1>
+    <p class="pb-lede" style="max-width:62ch">Dawn haze, teak ink and one film-orange line, for walking through 3D rooms on a phone. Used by rooms.rr2.dev.</p>
+    <ul class="sg-facts">
+      <li>Version <b>1.0.0</b></li><li>Status <b>stable</b></li><li>Prefix <b>rm-</b></li><li>Used by <b>rooms.rr2.dev</b></li>
+    </ul>
+
+    <section class="pb-card sg-agent" id="agents" aria-labelledby="agents-h">
+      <h2 class="pb-h3" id="agents-h">Use with an agent</h2>
+      <p>Paste this into the AGENTS.md (or CLAUDE.md) of any site that should follow this system.</p>
+      <div class="sg-snippet"><pre id="agent-line" tabindex="0">## UI
+This site uses the Rooms design system v1.
+- Before any UI work, read https://design.rr2.dev/rooms/v1/DESIGN.md and follow it.
+- Load https://design.rr2.dev/rooms/v1/brand.css and put class="rm" on &lt;html&gt;.
+- Copy component markup from DESIGN.md exactly. Use only --rm-* tokens and rm- classes.
+- After changing UI, run: curl -sO https://design.rr2.dev/check.py &amp;&amp; python3 check.py site . --system rooms
+  Fix every error before handing over.</pre>
+        <button class="sg-copybtn" type="button" data-copy-el="agent-line">Copy</button></div>
+      <ul class="sg-links">
+        <li><a href="/rooms/v1/DESIGN.md">DESIGN.md</a></li>
+        <li><a href="/rooms/v1/brand.css">brand.css</a></li>
+        <li><a href="/rooms/v1/brand.inline.min.css">brand.inline.min.css</a></li>
+        <li><a href="/rooms/v1/tokens.json">tokens.json</a></li>
+        <li><a href="/rooms/v1/llms.txt">llms.txt</a></li>
+        <li><a href="/rooms/v1/CHANGELOG.md">CHANGELOG.md</a></li>
+        <li><a href="/check.py">check.py</a></li>
+      </ul>
+    </section>
+
+    <h2 class="pb-h2 sg-h2" id="colour">Colour</h2>
+    <p>Swatches follow the theme toggle. Values are light · dark. Contrast is measured on paper.</p>
+    <div class="sg-preview rm sg-fpanel" data-system="Rooms"><p class="pb-label">Text on paper</p><div class="sg-textsw"><div><span style="color:var(--rm-ink)">Aa ink</span><code>--rm-ink</code><small>#2e2620 · #eee8e1</small><small>13.9:1 · 12.3:1 on paper</small></div><div><span style="color:var(--rm-muted)">Aa muted</span><code>--rm-muted</code><small>#4a423c · #c5bbb0</small><small>9.2:1 · 7.9:1 on paper</small></div></div><p class="pb-label">Base</p><ul class="sg-sw"><li><i style="background:var(--rm-haze)"></i><div><code>--rm-haze</code><small class="sg-hex">#dce3e8 · #1b1917</small><small>Page background, and the sky behind the 3D view</small></div></li><li><i style="background:var(--rm-paper)"></i><div><code>--rm-paper</code><small class="sg-hex">#f7f8f7 · #2a2622</small><small>Sheets, buttons, image placeholders</small></div></li><li><i style="background:var(--rm-glass)"></i><div><code>--rm-glass</code><small class="sg-hex">rgba(247, 248, 247, 0.92) · rgba(42, 38, 34, 0.9)</small><small>Controls floating over the 3D view</small></div></li><li><i style="background:var(--rm-line)"></i><div><code>--rm-line</code><small class="sg-hex">rgba(46, 38, 32, 0.14) · rgba(238, 232, 225, 0.16)</small><small>Hairlines, outlined buttons, the switch track. Decoration only, never text</small></div></li><li><i style="background:var(--rm-scrim)"></i><div><code>--rm-scrim</code><small class="sg-hex">rgba(46, 38, 32, 0.12) · rgba(0, 0, 0, 0.45)</small><small>Behind an open sheet</small></div></li></ul><p class="pb-label">Ink and accent</p><ul class="sg-sw"><li><i style="background:var(--rm-ink)"></i><div><code>--rm-ink</code><small class="sg-hex">#2e2620 · #eee8e1</small><small>Headings, body text, the dark button fill</small></div></li><li><i style="background:var(--rm-on-ink)"></i><div><code>--rm-on-ink</code><small class="sg-hex">#f7f8f7 · #1b1917</small><small>Text on an ink fill (dark buttons, the selected view)</small></div></li><li><i style="background:var(--rm-accent)"></i><div><code>--rm-accent</code><small class="sg-hex">#ff6a13 · #ff7d33</small><small>Film orange. Underlines, the walkthrough progress line, the loading quips. A stroke, never a fill or body text</small></div></li><li><i style="background:var(--rm-knob)"></i><div><code>--rm-knob</code><small class="sg-hex">#ffffff · #f7f8f7</small><small>The switch&#x27;s knob</small></div></li></ul></div>
+
+    <h2 class="pb-h2 sg-h2" id="type">Type</h2>
+    <p>Use the class, not the numbers.</p>
+    <div class="sg-preview rm sg-fpanel" data-system="Rooms"><div class="sg-trow"><div><code>.rm-h1</code><small>headline-display · 56px/500</small></div><div><span class="rm-h1" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-place-title</code><small>headline-lg · 28px/500</small></div><div><span class="rm-place-title" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-h2</code><small>headline-md · 26px/500</small></div><div><span class="rm-h2" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-name</code><small>title · 16px/500</small></div><div><span class="rm-name" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-lede</code><small>body-lg · 18px/400</small></div><div><span class="rm-lede" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-body</code><small>body-md · 17px/400</small></div><div><span class="rm-body" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-small</code><small>body-sm · 15px/400</small></div><div><span class="rm-small" style="margin:0">The quick brown fox</span></div></div><div class="sg-trow"><div><code>.rm-caption</code><small>label-sm · 14px/400</small></div><div><span class="rm-caption" style="margin:0">The quick brown fox</span></div></div></div>
+
+    <h2 class="pb-h2 sg-h2" id="space">Space and shape</h2>
+    <p>4px spacing steps, 10px corners on pictures, 22px on sheets, pills for everything you tap.</p>
+    <div class="sg-preview rm sg-fpanel" data-system="Rooms"><div class="sg-panel"><div class="sg-space"><div><i style="width:var(--rm-space-1);height:var(--rm-space-1)"></i><code>1</code><small>4px</small></div><div><i style="width:var(--rm-space-2);height:var(--rm-space-2)"></i><code>2</code><small>8px</small></div><div><i style="width:var(--rm-space-3);height:var(--rm-space-3)"></i><code>3</code><small>12px</small></div><div><i style="width:var(--rm-space-4);height:var(--rm-space-4)"></i><code>4</code><small>16px</small></div><div><i style="width:var(--rm-space-5);height:var(--rm-space-5)"></i><code>5</code><small>20px</small></div><div><i style="width:var(--rm-space-6);height:var(--rm-space-6)"></i><code>6</code><small>24px</small></div><div><i style="width:var(--rm-space-7);height:var(--rm-space-7)"></i><code>7</code><small>28px</small></div><div><i style="width:var(--rm-space-10);height:var(--rm-space-10)"></i><code>10</code><small>40px</small></div><div><i style="width:var(--rm-space-12);height:var(--rm-space-12)"></i><code>12</code><small>48px</small></div><div><i style="width:var(--rm-space-14);height:var(--rm-space-14)"></i><code>14</code><small>56px</small></div><div><i style="width:var(--rm-space-18);height:var(--rm-space-18)"></i><code>18</code><small>72px</small></div></div></div><div class="sg-shapes"><div style="border-radius:var(--rm-radius-sm)"><code>radius-sm</code><small>10px</small></div><div style="border-radius:var(--rm-radius-md)"><code>radius-md</code><small>12px</small></div><div style="border-radius:var(--rm-radius-lg)"><code>radius-lg</code><small>22px</small></div><div style="border-radius:var(--rm-radius-pill)"><code>radius-pill</code><small>999px</small></div><div style="border-radius:var(--rm-radius-md);box-shadow:var(--rm-shadow-sheet)"><code>shadow-sheet</code></div><div style="border-radius:var(--rm-radius-md);box-shadow:var(--rm-shadow-knob)"><code>shadow-knob</code></div></div></div>
+
+    
+
+    <h2 class="pb-h2 sg-h2" id="components">Components</h2>
+    <p>Each one: a live preview, the exact HTML to copy, and the rules that go with it.</p>
+    <section class="sg-comp" id="c-type"><div class="sg-comp-head"><p class="pb-label">Text</p><h3 class="pb-h3">Type</h3><p class="pb-small">Serif for names of places and rooms, a plain readable sans for everything else.</p></div><div class="sg-preview rm" data-system="Rooms"><div>
+  <h1 class="rm-h1">A city flat</h1>
+  <p class="rm-lede">A one-bedroom flat, rebuilt in 3D from a phone scan.</p>
+  <h2 class="rm-h2">Rooms</h2>
+  <p class="rm-place-title">Living room</p>
+  <p class="rm-body">Drag to look around and tap things to use them.</p>
+  <p class="rm-small">Each room opens at eye level.</p>
+  <p><a class="rm-link" href="#">Step inside</a></p>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-type">Copy</button><pre tabindex="0" aria-label="Type HTML"><code id="code-c-type">&lt;div&gt;
+  &lt;h1 class=&quot;rm-h1&quot;&gt;A city flat&lt;/h1&gt;
+  &lt;p class=&quot;rm-lede&quot;&gt;A one-bedroom flat, rebuilt in 3D from a phone scan.&lt;/p&gt;
+  &lt;h2 class=&quot;rm-h2&quot;&gt;Rooms&lt;/h2&gt;
+  &lt;p class=&quot;rm-place-title&quot;&gt;Living room&lt;/p&gt;
+  &lt;p class=&quot;rm-body&quot;&gt;Drag to look around and tap things to use them.&lt;/p&gt;
+  &lt;p class=&quot;rm-small&quot;&gt;Each room opens at eye level.&lt;/p&gt;
+  &lt;p&gt;&lt;a class=&quot;rm-link&quot; href=&quot;#&quot;&gt;Step inside&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Names (places, rooms, the room you&#x27;re in) are serif. Instructions, buttons and captions are sans.</li><li>The lede is muted and stays under 34em wide.</li><li>rm-link is the only link with the orange underline; use it for the single &quot;go&quot; word in a block.</li></ul></section><section class="sg-comp" id="c-page"><div class="sg-comp-head"><p class="pb-label">Layout</p><h3 class="pb-h3">Page</h3><p class="pb-small">The page skeleton for the site&#x27;s own pages: back link, title, lede, content, footer, in one 960px column.</p></div><details class="sg-code" open><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-page">Copy</button><pre tabindex="0" aria-label="Page HTML"><code id="code-c-page">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; class=&quot;rm&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;A city flat · Rooms&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://design.rr2.dev/rooms/v1/brand.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class=&quot;rm-wrap&quot;&gt;
+    &lt;a class=&quot;rm-crumb&quot; href=&quot;../&quot;&gt;Rooms&lt;/a&gt;
+    &lt;h1 class=&quot;rm-h1&quot;&gt;A city flat&lt;/h1&gt;
+    &lt;p class=&quot;rm-lede&quot;&gt;A one-bedroom flat, rebuilt in 3D from a phone scan.&lt;/p&gt;
+    &lt;!-- content --&gt;
+    &lt;footer class=&quot;rm-footer&quot;&gt;&lt;p&gt;Modelled from phone scans.&lt;/p&gt;&lt;p&gt;Made by a person&lt;/p&gt;&lt;/footer&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details><ul class=sg-rules><li>Put class=&quot;rm&quot; on &lt;html&gt; and load the pinned brand.css.</li><li>One rm-h1 per page. Section headings are rm-h2.</li><li>The front page has no back link. Every other page starts with one rm-crumb back to the list.</li></ul></section><section class="sg-comp" id="c-note"><div class="sg-comp-head"><p class="pb-label">Layout</p><h3 class="pb-h3">Note and footer</h3><p class="pb-small">A short muted note under the rooms, and the footer with a hairline above it.</p></div><div class="sg-preview rm" data-system="Rooms"><div>
+  <p class="rm-note">Each room opens at eye level. Drag to look around, walk with the arrow keys or the on-screen pad, and tap things to use them.</p>
+  <footer class="rm-footer"><p>Modelled from phone scans.</p><p>Made by a person</p></footer>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-note">Copy</button><pre tabindex="0" aria-label="Note and footer HTML"><code id="code-c-note">&lt;div&gt;
+  &lt;p class=&quot;rm-note&quot;&gt;Each room opens at eye level. Drag to look around, walk with the arrow keys or the on-screen pad, and tap things to use them.&lt;/p&gt;
+  &lt;footer class=&quot;rm-footer&quot;&gt;&lt;p&gt;Modelled from phone scans.&lt;/p&gt;&lt;p&gt;Made by a person&lt;/p&gt;&lt;/footer&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>The note says how to move around, in one or two sentences.</li><li>The footer says how it was made and who made it. Nothing else.</li></ul></section><section class="sg-comp" id="c-button"><div class="sg-comp-head"><p class="pb-label">Actions</p><h3 class="pb-h3">Button</h3><p class="pb-small">Pill buttons on pages: dark (rm-btn) for the main way in, paper (is-secondary) for the rest.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-actions">
+  <a class="rm-btn" href="#">Look around from above</a>
+  <a class="rm-btn is-secondary" href="#">Take the walkthrough</a>
+  <button class="rm-btn is-secondary" type="button">Share</button>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-button">Copy</button><pre tabindex="0" aria-label="Button HTML"><code id="code-c-button">&lt;div class=&quot;rm-actions&quot;&gt;
+  &lt;a class=&quot;rm-btn&quot; href=&quot;#&quot;&gt;Look around from above&lt;/a&gt;
+  &lt;a class=&quot;rm-btn is-secondary&quot; href=&quot;#&quot;&gt;Take the walkthrough&lt;/a&gt;
+  &lt;button class=&quot;rm-btn is-secondary&quot; type=&quot;button&quot;&gt;Share&lt;/button&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>One dark button per page, for the main way in (&quot;Look around from above&quot;). Every other action is is-secondary.</li><li>Use &lt;a&gt; to go somewhere and &lt;button type=&quot;button&quot;&gt; to do something.</li><li>Group buttons in rm-actions so they wrap on phones.</li></ul></section><section class="sg-comp" id="c-round"><div class="sg-comp-head"><p class="pb-label">Actions</p><h3 class="pb-h3">Round button</h3><p class="pb-small">44px glass circles for icon actions over the 3D view: close, time of day, menu, sound.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-stage" style="min-height:96px">
+  <img class="rm-backdrop" src="/rooms/v1/assets/room-1.jpg" alt="">
+  <div class="rm-topbar">
+    <button class="rm-round" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="rm-round rm-push" type="button" aria-label="Time of day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="rm-round" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    <button class="rm-round is-outline" type="button" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-round">Copy</button><pre tabindex="0" aria-label="Round button HTML"><code id="code-c-round">&lt;div class=&quot;rm-stage&quot; style=&quot;min-height:96px&quot;&gt;
+  &lt;img class=&quot;rm-backdrop&quot; src=&quot;https://design.rr2.dev/rooms/v1/assets/room-1.jpg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;rm-topbar&quot;&gt;
+    &lt;button class=&quot;rm-round&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 6l12 12M18 6L6 18&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;button class=&quot;rm-round rm-push&quot; type=&quot;button&quot; aria-label=&quot;Time of day&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;button class=&quot;rm-round&quot; type=&quot;button&quot; aria-label=&quot;Menu&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;5&quot; cy=&quot;12&quot; r=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;12&quot; r=&quot;1.8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;button class=&quot;rm-round is-outline&quot; type=&quot;button&quot; aria-label=&quot;Sound on&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 9v6h4l5 4V5L8 9H4z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Icon only, so always an aria-label that says what it does.</li><li>Glass over the 3D view; is-outline inside a sheet.</li><li>Icons are 20px line icons in currentColor.</li></ul></section><section class="sg-comp" id="c-pill"><div class="sg-comp-head"><p class="pb-label">Actions</p><h3 class="pb-h3">Pill</h3><p class="pb-small">Glass pills with words, over the 3D view. is-dark for the one action that moves you on.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-stage" style="min-height:96px">
+  <img class="rm-backdrop" src="/rooms/v1/assets/room-2.jpg" alt="">
+  <div class="rm-topbar">
+    <button class="rm-pill" type="button">Rooms</button>
+    <button class="rm-pill is-dark rm-push" type="button">Next room</button>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-pill">Copy</button><pre tabindex="0" aria-label="Pill HTML"><code id="code-c-pill">&lt;div class=&quot;rm-stage&quot; style=&quot;min-height:96px&quot;&gt;
+  &lt;img class=&quot;rm-backdrop&quot; src=&quot;https://design.rr2.dev/rooms/v1/assets/room-2.jpg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;rm-topbar&quot;&gt;
+    &lt;button class=&quot;rm-pill&quot; type=&quot;button&quot;&gt;Rooms&lt;/button&gt;
+    &lt;button class=&quot;rm-pill is-dark rm-push&quot; type=&quot;button&quot;&gt;Next room&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Short words: &quot;Rooms&quot;, &quot;Next room&quot;. At most one dark pill on screen.</li><li>Over the 3D view only. On pages use rm-btn.</li></ul></section><section class="sg-comp" id="c-place"><div class="sg-comp-head"><p class="pb-label">Content</p><h3 class="pb-h3">Place row</h3><p class="pb-small">One place on the front page: a big still on the left, the name, one line and the way in on the right.</p></div><div class="sg-preview rm" data-system="Rooms"><ul class="rm-places">
+  <li><a class="rm-place" href="#">
+    <img src="/rooms/v1/assets/place.jpg" alt="A living room seen through to a kitchen" width="800" height="500">
+    <div><h3 class="rm-place-title">A city flat</h3><p>A one-bedroom flat, rebuilt in 3D from a phone scan.</p><span class="rm-link">Step inside</span></div>
+  </a></li>
+</ul>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-place">Copy</button><pre tabindex="0" aria-label="Place row HTML"><code id="code-c-place">&lt;ul class=&quot;rm-places&quot;&gt;
+  &lt;li&gt;&lt;a class=&quot;rm-place&quot; href=&quot;#&quot;&gt;
+    &lt;img src=&quot;https://design.rr2.dev/rooms/v1/assets/place.jpg&quot; alt=&quot;A living room seen through to a kitchen&quot; width=&quot;800&quot; height=&quot;500&quot;&gt;
+    &lt;div&gt;&lt;h3 class=&quot;rm-place-title&quot;&gt;A city flat&lt;/h3&gt;&lt;p&gt;A one-bedroom flat, rebuilt in 3D from a phone scan.&lt;/p&gt;&lt;span class=&quot;rm-link&quot;&gt;Step inside&lt;/span&gt;&lt;/div&gt;
+  &lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre></details><ul class=sg-rules><li>Newest place first. The whole row is one link.</li><li>The still is eye level in daylight and never shows the floor plan from above (that&#x27;s for the place page).</li><li>The way in is always &quot;Step inside&quot;, styled rm-link.</li><li>Stills show the 3D model, not photos.</li></ul></section><section class="sg-comp" id="c-hero"><div class="sg-comp-head"><p class="pb-label">Content</p><h3 class="pb-h3">Place hero</h3><p class="pb-small">The top of a place page: the flat seen from above, then the ways in.</p></div><div class="sg-preview rm" data-system="Rooms"><div>
+  <a class="rm-hero" href="#"><img src="/rooms/v1/assets/above.jpg" alt="The whole flat seen from above, walls cut away" width="800" height="500"></a>
+  <div class="rm-actions">
+    <a class="rm-btn" href="#">Look around from above</a>
+    <a class="rm-btn is-secondary" href="#">Take the walkthrough</a>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-hero">Copy</button><pre tabindex="0" aria-label="Place hero HTML"><code id="code-c-hero">&lt;div&gt;
+  &lt;a class=&quot;rm-hero&quot; href=&quot;#&quot;&gt;&lt;img src=&quot;https://design.rr2.dev/rooms/v1/assets/above.jpg&quot; alt=&quot;The whole flat seen from above, walls cut away&quot; width=&quot;800&quot; height=&quot;500&quot;&gt;&lt;/a&gt;
+  &lt;div class=&quot;rm-actions&quot;&gt;
+    &lt;a class=&quot;rm-btn&quot; href=&quot;#&quot;&gt;Look around from above&lt;/a&gt;
+    &lt;a class=&quot;rm-btn is-secondary&quot; href=&quot;#&quot;&gt;Take the walkthrough&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>The hero is the from-above still and links straight to the from-above view.</li><li>Then rm-actions: one dark button (from above), the walkthrough, and share.</li></ul></section><section class="sg-comp" id="c-rooms"><div class="sg-comp-head"><p class="pb-label">Content</p><h3 class="pb-h3">Room grid</h3><p class="pb-small">Every room of a place as a 4:3 still with its name. Each opens the 3D view standing in that room.</p></div><div class="sg-preview rm" data-system="Rooms"><ul class="rm-rooms">
+  <li><a href="#"><img src="/rooms/v1/assets/room-1.jpg" alt="" width="480" height="360"><span>Living room</span></a></li>
+  <li><a href="#"><img src="/rooms/v1/assets/room-2.jpg" alt="" width="480" height="360"><span>Kitchen</span></a></li>
+  <li><a href="#"><img src="/rooms/v1/assets/room-3.jpg" alt="" width="480" height="360"><span>Bedroom</span></a></li>
+</ul>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-rooms">Copy</button><pre tabindex="0" aria-label="Room grid HTML"><code id="code-c-rooms">&lt;ul class=&quot;rm-rooms&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;img src=&quot;https://design.rr2.dev/rooms/v1/assets/room-1.jpg&quot; alt=&quot;&quot; width=&quot;480&quot; height=&quot;360&quot;&gt;&lt;span&gt;Living room&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;img src=&quot;https://design.rr2.dev/rooms/v1/assets/room-2.jpg&quot; alt=&quot;&quot; width=&quot;480&quot; height=&quot;360&quot;&gt;&lt;span&gt;Kitchen&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;img src=&quot;https://design.rr2.dev/rooms/v1/assets/room-3.jpg&quot; alt=&quot;&quot; width=&quot;480&quot; height=&quot;360&quot;&gt;&lt;span&gt;Bedroom&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre></details><ul class=sg-rules><li>Two columns on phones, as many as fit on wider screens.</li><li>Name rooms plainly (&quot;Kitchen&quot;, &quot;Bedroom 2&quot;), in the order you&#x27;d walk through them.</li></ul></section><section class="sg-comp" id="c-switch"><div class="sg-comp-head"><p class="pb-label">Forms</p><h3 class="pb-h3">Switch</h3><p class="pb-small">An on/off switch for a setting in the menu (sound, ceilings).</p></div><div class="sg-preview rm" data-system="Rooms"><div>
+  <div class="rm-row"><span id="sw-sound">Sound</span><button class="rm-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-sound" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button></div>
+  <div class="rm-row"><span id="sw-ceil">Show ceilings</span><button class="rm-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-ceil" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button></div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-switch">Copy</button><pre tabindex="0" aria-label="Switch HTML"><code id="code-c-switch">&lt;div&gt;
+  &lt;div class=&quot;rm-row&quot;&gt;&lt;span id=&quot;sw-sound&quot;&gt;Sound&lt;/span&gt;&lt;button class=&quot;rm-switch&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; aria-labelledby=&quot;sw-sound&quot; onclick=&quot;this.setAttribute(&#x27;aria-checked&#x27;, this.getAttribute(&#x27;aria-checked&#x27;) !== &#x27;true&#x27;)&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;rm-row&quot;&gt;&lt;span id=&quot;sw-ceil&quot;&gt;Show ceilings&lt;/span&gt;&lt;button class=&quot;rm-switch&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;false&quot; aria-labelledby=&quot;sw-ceil&quot; onclick=&quot;this.setAttribute(&#x27;aria-checked&#x27;, this.getAttribute(&#x27;aria-checked&#x27;) !== &#x27;true&#x27;)&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>A &lt;button role=&quot;switch&quot;&gt; with aria-checked, inside an rm-row whose text names the setting.</li><li>Flip aria-checked in the click handler; the look follows.</li></ul></section><section class="sg-comp" id="c-times"><div class="sg-comp-head"><p class="pb-label">Forms</p><h3 class="pb-h3">Time of day</h3><p class="pb-small">A row of small pills to pick the light: morning, midday, evening, night.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-row"><span>Time of day</span>
+  <div class="rm-times" role="group" aria-label="Time of day">
+    <button type="button" aria-pressed="false">Morning</button><button type="button" aria-pressed="true">Midday</button><button type="button" aria-pressed="false">Evening</button><button type="button" aria-pressed="false">Night</button>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-times">Copy</button><pre tabindex="0" aria-label="Time of day HTML"><code id="code-c-times">&lt;div class=&quot;rm-row&quot;&gt;&lt;span&gt;Time of day&lt;/span&gt;
+  &lt;div class=&quot;rm-times&quot; role=&quot;group&quot; aria-label=&quot;Time of day&quot;&gt;
+    &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Morning&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Midday&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Evening&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Night&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Four choices at most, one pressed (aria-pressed=&quot;true&quot;).</li><li>Sits at the end of a menu row labelled &quot;Time of day&quot;.</li></ul></section><section class="sg-comp" id="c-crumb"><div class="sg-comp-head"><p class="pb-label">Navigation</p><h3 class="pb-h3">Back link</h3><p class="pb-small">A quiet link back to the list of places, above the page title.</p></div><div class="sg-preview rm" data-system="Rooms"><a class="rm-crumb" href="#">Rooms I've lived in</a>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-crumb">Copy</button><pre tabindex="0" aria-label="Back link HTML"><code id="code-c-crumb">&lt;a class=&quot;rm-crumb&quot; href=&quot;#&quot;&gt;Rooms I&#x27;ve lived in&lt;/a&gt;
+</code></pre></details><ul class=sg-rules><li>Text is the name of where it goes (&quot;Rooms I&#x27;ve lived in&quot;), not &quot;Back&quot;.</li></ul></section><section class="sg-comp" id="c-seg"><div class="sg-comp-head"><p class="pb-label">Navigation</p><h3 class="pb-h3">View switch</h3><p class="pb-small">The three ways to see a place, at the bottom of the 3D view: from above, walk, walkthrough.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-stage" style="min-height:180px">
+  <img class="rm-backdrop" src="/rooms/v1/assets/above.jpg" alt="">
+  <div class="rm-bottombar">
+    <button class="rm-pill" type="button">Rooms</button>
+    <div class="rm-seg" role="group" aria-label="View">
+      <button type="button" aria-pressed="true">Above</button><button type="button" aria-pressed="false">Walk</button><button type="button" aria-pressed="false">Walkthrough</button>
+    </div>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-seg">Copy</button><pre tabindex="0" aria-label="View switch HTML"><code id="code-c-seg">&lt;div class=&quot;rm-stage&quot; style=&quot;min-height:180px&quot;&gt;
+  &lt;img class=&quot;rm-backdrop&quot; src=&quot;https://design.rr2.dev/rooms/v1/assets/above.jpg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;rm-bottombar&quot;&gt;
+    &lt;button class=&quot;rm-pill&quot; type=&quot;button&quot;&gt;Rooms&lt;/button&gt;
+    &lt;div class=&quot;rm-seg&quot; role=&quot;group&quot; aria-label=&quot;View&quot;&gt;
+      &lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Above&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Walk&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Walkthrough&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Always these three, in this order. The current one is aria-pressed=&quot;true&quot;.</li><li>Sits in rm-bottombar, under the Rooms pill.</li></ul></section><section class="sg-comp" id="c-topbar"><div class="sg-comp-head"><p class="pb-label">Navigation</p><h3 class="pb-h3">Top bar</h3><p class="pb-small">The top of the 3D view: the place&#x27;s name (back to its page), where you are in the middle, then time of day and the menu.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-stage" style="min-height:96px">
+  <img class="rm-backdrop" src="/rooms/v1/assets/room-3.jpg" alt="">
+  <div class="rm-topbar">
+    <a class="rm-place-name" href="#">A city flat</a>
+    <span class="rm-where">Bedroom</span>
+    <button class="rm-round rm-push" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-topbar">Copy</button><pre tabindex="0" aria-label="Top bar HTML"><code id="code-c-topbar">&lt;div class=&quot;rm-stage&quot; style=&quot;min-height:96px&quot;&gt;
+  &lt;img class=&quot;rm-backdrop&quot; src=&quot;https://design.rr2.dev/rooms/v1/assets/room-3.jpg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;rm-topbar&quot;&gt;
+    &lt;a class=&quot;rm-place-name&quot; href=&quot;#&quot;&gt;A city flat&lt;/a&gt;
+    &lt;span class=&quot;rm-where&quot;&gt;Bedroom&lt;/span&gt;
+    &lt;button class=&quot;rm-round rm-push&quot; type=&quot;button&quot; aria-label=&quot;Menu&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;5&quot; cy=&quot;12&quot; r=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;12&quot; r=&quot;1.8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Add is-fixed when it sits over a full-screen canvas.</li><li>The middle label is the room you&#x27;re standing in, serif, with a soft glow so it reads over any wall.</li></ul></section><section class="sg-comp" id="c-tourbar"><div class="sg-comp-head"><p class="pb-label">Navigation</p><h3 class="pb-h3">Walkthrough bar</h3><p class="pb-small">One slim bar during the walkthrough: pause, the room and how far along, and Next room. An orange line shows progress through the room.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-stage" style="min-height:120px">
+  <img class="rm-backdrop" src="/rooms/v1/assets/room-2.jpg" alt="">
+  <div class="rm-tourbar">
+    <button class="rm-round" type="button" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button>
+    <p class="rm-tour-room">Kitchen<small>2 of 5</small></p>
+    <button class="rm-pill is-dark" type="button">Next room</button>
+    <span class="rm-progress" style="--rm-p:.4" aria-hidden="true"></span>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-tourbar">Copy</button><pre tabindex="0" aria-label="Walkthrough bar HTML"><code id="code-c-tourbar">&lt;div class=&quot;rm-stage&quot; style=&quot;min-height:120px&quot;&gt;
+  &lt;img class=&quot;rm-backdrop&quot; src=&quot;https://design.rr2.dev/rooms/v1/assets/room-2.jpg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;rm-tourbar&quot;&gt;
+    &lt;button class=&quot;rm-round&quot; type=&quot;button&quot; aria-label=&quot;Pause&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;7&quot; y=&quot;5&quot; width=&quot;3.5&quot; height=&quot;14&quot; rx=&quot;1&quot;/&gt;&lt;rect x=&quot;13.5&quot; y=&quot;5&quot; width=&quot;3.5&quot; height=&quot;14&quot; rx=&quot;1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;p class=&quot;rm-tour-room&quot;&gt;Kitchen&lt;small&gt;2 of 5&lt;/small&gt;&lt;/p&gt;
+    &lt;button class=&quot;rm-pill is-dark&quot; type=&quot;button&quot;&gt;Next room&lt;/button&gt;
+    &lt;span class=&quot;rm-progress&quot; style=&quot;--rm-p:.4&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Set progress with the custom property --rm-p (0 to 1) on rm-progress.</li><li>The pause button swaps its icon and aria-pressed; its label stays &quot;Pause&quot;.</li></ul></section><section class="sg-comp" id="c-menu"><div class="sg-comp-head"><p class="pb-label">Navigation</p><h3 class="pb-h3">Menu</h3><p class="pb-small">The menu sheet: settings and links as full-width rows with hairlines between them.</p></div><div class="sg-preview rm" data-system="Rooms"><div>
+  <div class="rm-row"><span id="m-sound">Sound</span><button class="rm-switch" type="button" role="switch" aria-checked="false" aria-labelledby="m-sound"></button></div>
+  <a class="rm-row" href="#">About this place<span aria-hidden="true">›</span></a>
+  <button class="rm-row" type="button">Share<span aria-hidden="true">›</span></button>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-menu">Copy</button><pre tabindex="0" aria-label="Menu HTML"><code id="code-c-menu">&lt;div&gt;
+  &lt;div class=&quot;rm-row&quot;&gt;&lt;span id=&quot;m-sound&quot;&gt;Sound&lt;/span&gt;&lt;button class=&quot;rm-switch&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;false&quot; aria-labelledby=&quot;m-sound&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;a class=&quot;rm-row&quot; href=&quot;#&quot;&gt;About this place&lt;span aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/a&gt;
+  &lt;button class=&quot;rm-row&quot; type=&quot;button&quot;&gt;Share&lt;span aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Settings first (time of day, sound, ceilings), then links (the place&#x27;s page, share).</li><li>Rows are 54px tall. Links are &lt;a class=&quot;rm-row&quot;&gt;, settings hold their control on the right.</li></ul></section><section class="sg-comp" id="c-sheet"><div class="sg-comp-head"><p class="pb-label">Feedback</p><h3 class="pb-h3">Sheet</h3><p class="pb-small">The welcome and menus: a native &lt;dialog&gt; that slides up from the bottom, with a grab bar.</p></div><div class="sg-preview rm" data-system="Rooms"><dialog class="rm-sheet" id="welcome" aria-labelledby="welcome-title">
+  <div class="rm-grab" aria-hidden="true"></div>
+  <h2 class="rm-sheet-title" id="welcome-title">A city flat</h2>
+  <p>Rebuilt in 3D from a phone scan. Pick how you'd like to see it.</p>
+  <button class="rm-round is-outline rm-corner" type="button" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button>
+  <form method="dialog">
+    <button class="rm-big is-dark" value="tour">Take the walkthrough</button>
+    <div class="rm-pair"><button class="rm-big" value="above">From above</button><button class="rm-big" value="walk">Walk</button></div>
+  </form>
+</dialog>
+<button class="rm-btn is-secondary" type="button" onclick="document.getElementById('welcome').showModal()">Open sheet</button>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-sheet">Copy</button><pre tabindex="0" aria-label="Sheet HTML"><code id="code-c-sheet">&lt;dialog class=&quot;rm-sheet&quot; id=&quot;welcome&quot; aria-labelledby=&quot;welcome-title&quot;&gt;
+  &lt;div class=&quot;rm-grab&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;h2 class=&quot;rm-sheet-title&quot; id=&quot;welcome-title&quot;&gt;A city flat&lt;/h2&gt;
+  &lt;p&gt;Rebuilt in 3D from a phone scan. Pick how you&#x27;d like to see it.&lt;/p&gt;
+  &lt;button class=&quot;rm-round is-outline rm-corner&quot; type=&quot;button&quot; aria-label=&quot;Sound on&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 9v6h4l5 4V5L8 9H4z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;button class=&quot;rm-big is-dark&quot; value=&quot;tour&quot;&gt;Take the walkthrough&lt;/button&gt;
+    &lt;div class=&quot;rm-pair&quot;&gt;&lt;button class=&quot;rm-big&quot; value=&quot;above&quot;&gt;From above&lt;/button&gt;&lt;button class=&quot;rm-big&quot; value=&quot;walk&quot;&gt;Walk&lt;/button&gt;&lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+&lt;button class=&quot;rm-btn is-secondary&quot; type=&quot;button&quot; onclick=&quot;document.getElementById(&#x27;welcome&#x27;).showModal()&quot;&gt;Open sheet&lt;/button&gt;
+</code></pre></details><ul class=sg-rules><li>Open with showModal(). Close with a &lt;form method=&quot;dialog&quot;&gt; button, so Escape works.</li><li>Title in rm-sheet-title, one muted sentence, then rm-big choices: one dark, the rest outlined in a pair.</li><li>A round is-outline button in the top corner (rm-corner) for one quick setting, like sound.</li></ul></section><section class="sg-comp" id="c-loader"><div class="sg-comp-head"><p class="pb-label">Signature</p><h3 class="pb-h3">Loading line</h3><p class="pb-small">While the 3D view loads: the place&#x27;s name, and one short orange line at a time about getting the place ready.</p></div><div class="sg-preview rm" data-system="Rooms"><div class="rm-stage" style="min-height:200px">
+  <div class="rm-loader" role="status">
+    <p class="rm-name" style="margin:0">A city flat</p>
+    <span class="rm-sr">Loading</span>
+    <p class="rm-quips" aria-hidden="true"><span style="animation-delay:0s">Unlocking the front door…</span><span style="animation-delay:1.6s">Switching on the lights…</span><span style="animation-delay:3.2s">Opening the blinds…</span><span style="animation-delay:4.8s">Fluffing the pillows…</span><span style="animation-delay:6.4s">Starting the kettle…</span><span style="animation-delay:8s">Turning on the fan…</span><span style="animation-delay:9.6s">Making the bed…</span></p>
+  </div>
+</div>
+</div><details class="sg-code"><summary>HTML</summary><button class="sg-copybtn" type="button" data-copy="c-loader">Copy</button><pre tabindex="0" aria-label="Loading line HTML"><code id="code-c-loader">&lt;div class=&quot;rm-stage&quot; style=&quot;min-height:200px&quot;&gt;
+  &lt;div class=&quot;rm-loader&quot; role=&quot;status&quot;&gt;
+    &lt;p class=&quot;rm-name&quot; style=&quot;margin:0&quot;&gt;A city flat&lt;/p&gt;
+    &lt;span class=&quot;rm-sr&quot;&gt;Loading&lt;/span&gt;
+    &lt;p class=&quot;rm-quips&quot; aria-hidden=&quot;true&quot;&gt;&lt;span style=&quot;animation-delay:0s&quot;&gt;Unlocking the front door…&lt;/span&gt;&lt;span style=&quot;animation-delay:1.6s&quot;&gt;Switching on the lights…&lt;/span&gt;&lt;span style=&quot;animation-delay:3.2s&quot;&gt;Opening the blinds…&lt;/span&gt;&lt;span style=&quot;animation-delay:4.8s&quot;&gt;Fluffing the pillows…&lt;/span&gt;&lt;span style=&quot;animation-delay:6.4s&quot;&gt;Starting the kettle…&lt;/span&gt;&lt;span style=&quot;animation-delay:8s&quot;&gt;Turning on the fan…&lt;/span&gt;&lt;span style=&quot;animation-delay:9.6s&quot;&gt;Making the bed…&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details><ul class=sg-rules><li>Seven lines, each a small domestic chore (&quot;Switching on the lights…&quot;), 1.6s apart. They rotate in CSS, so they keep moving while the page is busy.</li><li>The lines are decoration: aria-hidden, with a real &quot;Loading&quot; in rm-sr for screen readers.</li><li>The only place the accent is used for text.</li><li>Remove the loader on the first frame the 3D view draws.</li></ul></section>
+  </main>
+</div>
+
+<script>
+(function () {
+  function copy(btn, text) {
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+      var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400);
+    }, function () { btn.textContent = 'Select and copy'; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy],[data-copy-el]');
+    if (b) { e.preventDefault(); copy(b, document.getElementById(b.dataset.copyEl || ('code-' + b.dataset.copy)).textContent); }
+    var d = document.querySelector('.sg-switch');
+    if (d && d.open && !d.contains(e.target)) d.open = false;
+    var j = e.target.closest('.sg-jump a');
+    if (j) j.closest('details').open = false;
+  });
+})();
+</script>
+<footer class="pb-footer"><p><a href="/">design.rr2.dev</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/r-r-2/design">GitHub</a> · Part of <a href="https://rr2.dev">rr2.dev</a></p></footer>
+</body>
+</html>

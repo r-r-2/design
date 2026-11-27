@@ -1,0 +1,19 @@
+/* ---- Type ----
+   Literata (serif) names places and rooms. Atkinson Hyperlegible Next does everything else. */
+.rm-h1 { margin: var(--rm-space-2) 0 var(--rm-space-3); font: 500 clamp(var(--rm-size-h1-sm), 6vw, var(--rm-size-h1))/var(--rm-leading-tight) var(--rm-font-serif);
+  letter-spacing: var(--rm-tracking-heading); text-wrap: balance; }
+.rm-h2 { margin: var(--rm-space-14) 0 var(--rm-space-4); font: 500 var(--rm-size-title)/var(--rm-leading-snug) var(--rm-font-serif); text-wrap: balance; }
+.rm-place-title { margin: 0 0 var(--rm-space-3); font: 500 var(--rm-size-place)/1.15 var(--rm-font-serif); }
+.rm-name { font: 500 var(--rm-size-control)/var(--rm-leading-snug) var(--rm-font-serif); }
+.rm-lede { margin: 0; max-width: 34em; font: 400 var(--rm-size-lede)/var(--rm-leading-body) var(--rm-font-ui); color: var(--rm-muted); }
+.rm-body { font: 400 var(--rm-size-body)/var(--rm-leading-body) var(--rm-font-ui); }
+.rm-small { font: 400 var(--rm-size-small)/1.5 var(--rm-font-ui); color: var(--rm-muted); }
+.rm-caption { font: 400 var(--rm-size-caption)/1.4 var(--rm-font-ui); color: var(--rm-muted); }
+.rm-note { margin: var(--rm-space-12) 0 0; max-width: 36em; font-size: var(--rm-size-small); color: var(--rm-muted); }
+
+/* The one link style that carries the accent: a thick orange underline under a bold word */
+.rm-link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--rm-accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* Back link above a page title */
+.rm-crumb { display: inline-flex; align-items: center; min-height: var(--rm-layout-tap); color: var(--rm-muted); text-decoration: none; font-size: var(--rm-size-small); }
+.rm-crumb:hover { color: var(--rm-ink); text-decoration: underline; text-underline-offset: 3px; }

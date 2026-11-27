@@ -1,0 +1,16 @@
+<!--
+name: Top bar
+group: Navigation
+summary: The top of the 3D view: the place's name (back to its page), where you are in the middle, then time of day and the menu.
+rules:
+- Add is-fixed when it sits over a full-screen canvas.
+- The middle label is the room you're standing in, serif, with a soft glow so it reads over any wall.
+-->
+<div class="rm-stage" style="min-height:96px">
+  <img class="rm-backdrop" src="https://design.rr2.dev/rooms/v1/assets/room-3.jpg" alt="">
+  <div class="rm-topbar">
+    <a class="rm-place-name" href="#">A city flat</a>
+    <span class="rm-where">Bedroom</span>
+    <button class="rm-round rm-push" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  </div>
+</div>

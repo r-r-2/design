@@ -1,0 +1,17 @@
+<!--
+name: View switch
+group: Navigation
+summary: The three ways to see a place, at the bottom of the 3D view: from above, walk, walkthrough.
+rules:
+- Always these three, in this order. The current one is aria-pressed="true".
+- Sits in rm-bottombar, under the Rooms pill.
+-->
+<div class="rm-stage" style="min-height:180px">
+  <img class="rm-backdrop" src="https://design.rr2.dev/rooms/v1/assets/above.jpg" alt="">
+  <div class="rm-bottombar">
+    <button class="rm-pill" type="button">Rooms</button>
+    <div class="rm-seg" role="group" aria-label="View">
+      <button type="button" aria-pressed="true">Above</button><button type="button" aria-pressed="false">Walk</button><button type="button" aria-pressed="false">Walkthrough</button>
+    </div>
+  </div>
+</div>

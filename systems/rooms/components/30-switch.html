@@ -1,0 +1,12 @@
+<!--
+name: Switch
+group: Forms
+summary: An on/off switch for a setting in the menu (sound, ceilings).
+rules:
+- A <button role="switch"> with aria-checked, inside an rm-row whose text names the setting.
+- Flip aria-checked in the click handler; the look follows.
+-->
+<div>
+  <div class="rm-row"><span id="sw-sound">Sound</span><button class="rm-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-sound" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button></div>
+  <div class="rm-row"><span id="sw-ceil">Show ceilings</span><button class="rm-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-ceil" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button></div>
+</div>

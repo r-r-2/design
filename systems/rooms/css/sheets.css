@@ -1,0 +1,18 @@
+/* ---- Sheets ----
+   A native <dialog> that slides up from the bottom on phones and floats above the bottom edge on wider screens. */
+.rm-sheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: var(--rm-layout-sheet); max-height: 85vh;
+  border: 0; border-radius: var(--rm-radius-lg) var(--rm-radius-lg) 0 0; padding: 22px 22px calc(var(--rm-layout-bottom) + 6px);
+  background: var(--rm-paper); color: var(--rm-ink); box-shadow: var(--rm-shadow-sheet); }
+.rm-sheet[open] { animation: rm-sheet-up var(--rm-motion-base) var(--rm-motion-ease); }
+.rm-sheet::backdrop { background: var(--rm-scrim); }
+@keyframes rm-sheet-up { from { transform: translateY(24px); opacity: 0; } }
+@media (min-width: 640px) { .rm-sheet { bottom: var(--rm-space-6); border-radius: var(--rm-radius-lg); } }
+.rm-grab { width: 36px; height: 4px; border-radius: var(--rm-radius-pill); background: var(--rm-line); margin: -8px auto 14px; }
+.rm-sheet-title { margin: 2px 52px var(--rm-space-2) 0; font: 500 var(--rm-size-title)/1.15 var(--rm-font-serif); }
+.rm-sheet p { margin: 0 0 var(--rm-space-5); color: var(--rm-muted); }
+.rm-sheet .rm-corner { position: absolute; top: 18px; right: 18px; }
+
+/* Menu rows */
+.rm-row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: var(--rm-space-3); min-height: 54px;
+  border-bottom: 1px solid var(--rm-line); font-size: var(--rm-size-body); text-align: left; color: var(--rm-ink); }
+a.rm-row:hover { text-decoration: underline; text-underline-offset: 3px; }

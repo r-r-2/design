@@ -158,3 +158,4 @@
   .sg-video { grid-template-columns: minmax(0, 1fr); }
   .sg-vid.is-tall { max-width: 60%; }
 }
+.sg-preview .rm-sheet:not([open]) { position: relative; inset: auto; display: block; margin: 0 0 var(--pb-space-4); }

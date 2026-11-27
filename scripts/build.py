@@ -36,6 +36,11 @@ FONTS = [
 GROUP_ORDER = ["Text", "Layout", "Actions", "Content", "Forms", "Navigation", "Data", "Feedback", "Signature"]
 
 
+def opt(sysm: dict, key: str, default):
+    """A per-system setting from system.json, or Personal's value (the first system) when it's not set."""
+    return sysm.get(key, default)
+
+
 # ---------- small helpers ----------
 
 def write(path: Path, text: str) -> None:
@@ -104,10 +109,10 @@ def tokens_css(t: dict, p: str) -> str:
     return css
 
 
-def fonts_css(base: str) -> str:
+def fonts_css(base: str, fonts=FONTS) -> str:
     return "".join(
         f'@font-face {{ font-family: "{fam}"; src: url({base}{file}) format("woff2"); font-weight: {w}; font-style: normal; font-display: swap; }}\n'
-        for fam, file, w in FONTS)
+        for fam, file, w in fonts)
 
 
 # ---------- component snippets ----------
@@ -157,7 +162,7 @@ def first_family(stack: str) -> str:
 def front_matter(sysm: dict, t: dict) -> str:
     c = {k: v for k, v in t["color"].items() if not k.startswith("$")}
     L = ["---", "version: alpha", f"name: {yq(sysm['title'])}", f"description: {yq(sysm['description'])}", "colors:"]
-    aliases = {"primary": "raspberry", "secondary": "slate", "neutral": "paper", "on-surface": "ink", "error": "red"}
+    aliases = opt(sysm, "design_aliases", {"primary": "raspberry", "secondary": "slate", "neutral": "paper", "on-surface": "ink", "error": "red"})
     for a, src in aliases.items():
         L.append(f"  {a}: {yq(c[src]['light'])}")
     for k, v in c.items():
@@ -176,13 +181,14 @@ def front_matter(sysm: dict, t: dict) -> str:
     r = t["radius"]
     L += ["rounded:", f"  sm: {r['sm']}", f"  md: {r['md']}", f"  lg: {r['lg']}", "  full: 9999px"]
     L.append("spacing:")
-    names = {"1": "xs", "2": "sm", "3": "sm-plus", "4": "md", "5": "md-plus", "6": "lg", "8": "lg-plus", "9": "xl-minus", "12": "xl", "18": "xxl"}
+    names = opt(sysm, "spacing_names", {"1": "xs", "2": "sm", "3": "sm-plus", "4": "md", "5": "md-plus", "6": "lg", "8": "lg-plus", "9": "xl-minus", "12": "xl", "18": "xxl"})
     for k, v in t["space"].items():
         if not k.startswith("$"):
             L.append(f"  {names.get(k, k)}: {v}")
     lay = t["layout"]
-    L += [f"  column: {lay['column']}", f"  wide: {lay['wide']}", f"  gutter: {lay['gap']}", f"  header: {lay['bar']}"]
-    comps = {
+    for name, key in opt(sysm, "layout_names", {"column": "column", "wide": "wide", "gutter": "gap", "header": "bar"}).items():
+        L.append(f"  {name}: {lay[key]}")
+    comps = sysm.get("design_components") or {
         "button-primary": {"backgroundColor": "{colors.raspberry}", "textColor": "{colors.on-accent}", "typography": "{typography.button}",
                            "rounded": "{rounded.full}", "height": "40px", "padding": "18px"},
         "button-primary-hover": {"backgroundColor": "{colors.raspberry-strong}"},
@@ -286,16 +292,17 @@ SWATCH_GROUPS = [
 TEXT_TOKENS = ["ink", "text", "muted"]
 
 
-def swatches(t: dict, p: str) -> str:
+def swatches(t: dict, p: str, sysm: dict = None) -> str:
     c = t["color"]
+    sysm = sysm or {}
     out = ['<p class="pb-label">Text on paper</p><div class="sg-textsw">']
-    for k in TEXT_TOKENS:
+    for k in opt(sysm, "text_tokens", TEXT_TOKENS):
         r1 = ratio(c[k]["light"], c["paper"]["light"])
         r2 = ratio(c[k]["dark"], c["paper"]["dark"])
         out.append(f'<div><span style="color:var(--{p}-{k})">Aa {k}</span><code>--{p}-{k}</code>'
                    f'<small>{c[k]["light"]} · {c[k]["dark"]}</small><small>{r1:.1f}:1 · {r2:.1f}:1 on paper</small></div>')
     out.append("</div>")
-    for title, keys in SWATCH_GROUPS:
+    for title, keys in opt(sysm, "swatch_groups", SWATCH_GROUPS):
         out.append(f'<p class="pb-label">{title}</p><ul class="sg-sw">')
         for k in keys:
             v = c[k]
@@ -306,25 +313,26 @@ def swatches(t: dict, p: str) -> str:
     return "".join(out)
 
 
-def type_rows(t: dict) -> str:
+def type_rows(t: dict, sysm: dict = None) -> str:
     out = []
+    samples = opt(sysm or {}, "type_samples", {"pb-tag": '<span class="pb-tag">label-sm</span>', "pb-code": '<code class="pb-code">code sample</code>',
+                                                 "pb-hand": '<span class="pb-hand">Handwritten aside</span>'})
     for k, v in t["typography"].items():
         if k.startswith("$") or k in ("button",):
             continue
         cls = v["class"]
-        sample = {"pb-tag": '<span class="pb-tag">label-sm</span>', "pb-code": '<code class="pb-code">code sample</code>',
-                  "pb-hand": '<span class="pb-hand">Handwritten aside</span>'}.get(cls, f'<span class="{cls}" style="margin:0">The quick brown fox</span>')
+        sample = samples.get(cls, f'<span class="{cls}" style="margin:0">The quick brown fox</span>')
         out.append(f'<div class="sg-trow"><div><code>.{cls}</code><small>{k} · {v["size"]}/{v["weight"]}</small></div><div>{sample}</div></div>')
     return "".join(out)
 
 
-def space_rows(t: dict, p: str) -> str:
+def space_rows(t: dict, p: str, sysm: dict = None) -> str:
     cells = "".join(f'<div><i style="width:var(--{p}-space-{k});height:var(--{p}-space-{k})"></i><code>{k}</code><small>{v}</small></div>'
                     for k, v in t["space"].items() if not k.startswith("$"))
     radii = "".join(f'<div style="border-radius:var(--{p}-radius-{k})"><code>radius-{k}</code><small>{v}</small></div>'
                     for k, v in t["radius"].items() if k not in ("round",))
     shadows = "".join(f'<div style="border-radius:var(--{p}-radius-md);box-shadow:var(--{p}-shadow-{k})"><code>shadow-{k}</code></div>'
-                      for k in ("rest", "lift"))
+                      for k in opt(sysm or {}, "shadow_samples", ["rest", "lift"]))
     return f'<div class="sg-panel"><div class="sg-space">{cells}</div></div><div class="sg-shapes">{radii}{shadows}</div>'
 
 
@@ -406,6 +414,7 @@ def review_page(sysm: dict, t: dict, snips: list, systems: list) -> str:
         "{{title}}": esc(sysm["title"]), "{{description}}": esc(sysm["description"]), "{{id}}": sid,
         "{{version}}": sysm["version"], "{{major}}": major, "{{base}}": base, "{{site}}": SITE, "{{prefix}}": p,
         "{{used_by}}": " · ".join(esc(u) for u in sysm["used_by"]), "{{status}}": esc(sysm["status"]),
+        "{{space_note}}": esc(opt(sysm, "space_note", "4px spacing steps, 8px corners, hairline borders, faint shadows.")),
     }
     for k, v in rep.items():
         tpl = tpl.replace(k, v)
@@ -413,9 +422,9 @@ def review_page(sysm: dict, t: dict, snips: list, systems: list) -> str:
     extra = "" if sid == HUB_SYSTEM else f'<link rel="stylesheet" href="{base}/brand.css">'
     extra += other_tokens(systems, {sid, HUB_SYSTEM})
     tpl = tpl.replace("<!-- pb:systemcss -->", extra)
-    tpl = fill(tpl, "swatches", swatches(t, p))
-    tpl = fill(tpl, "type", type_rows(t))
-    tpl = fill(tpl, "space", space_rows(t, p))
+    tpl = fill(tpl, "swatches", swatches(t, p, sysm))
+    tpl = fill(tpl, "type", type_rows(t, sysm))
+    tpl = fill(tpl, "space", space_rows(t, p, sysm))
     tpl = fill(tpl, "compnav", nav)
     start = ('<li class="sg-navgroup">Start</li><li><a href="#agents">Use with an agent</a></li><li class="sg-navgroup">Foundations</li>'
              '<li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and shape</a></li>')
@@ -487,7 +496,7 @@ def llms_system(s: dict) -> str:
     return "\n".join([
         f"# {s['title']} design system v{s['version']}", "", f"> {s['description']}", "",
         f"- [DESIGN.md]({b}/DESIGN.md): read this first. Tokens, rules, every component's markup.",
-        f"- [brand.css]({b}/brand.css): link from <head>, with class=\"pb\" on <html>.",
+        f"- [brand.css]({b}/brand.css): link from <head>, with class=\"{s['prefix']}\" on <html>.",
         f"- [brand.inline.min.css]({b}/brand.inline.min.css): paste into a <style> tag for self-contained pages.",
         f"- [tokens.json]({b}/tokens.json): raw tokens, light and dark.",
         f"- [Components]({b}/components/): one HTML snippet per component.",
@@ -504,9 +513,10 @@ def build_system(sysdir: Path, systems: list) -> None:
     out = PUBLIC / sid / f"v{major}"
 
     tok = tokens_css(t, p)
-    comps = "\n".join((sysdir / f"css/{c}.css").read_text() for c in CSS_ORDER)
+    comps = "\n".join((sysdir / f"css/{c}.css").read_text() for c in opt(sysm, "css_order", CSS_ORDER))
+    fonts = [tuple(f) for f in opt(sysm, "fonts", FONTS)]
     head = f"/* {sysm['title']} design system v{sysm['version']} · {SITE}/{sid}/ */\n"
-    brand = head + fonts_css("fonts/") + tok + comps
+    brand = head + fonts_css("fonts/", fonts) + tok + comps
     write(sysdir / "DESIGN.md", design_md(sysdir, sysm, t, snips))
 
     copytree(sysdir / "fonts", out / "fonts")
@@ -516,7 +526,7 @@ def build_system(sysdir: Path, systems: list) -> None:
         copytree(sysdir / "video", out / "video")
     write(out / "brand.css", brand)
     write(out / "brand.min.css", minify(brand))
-    write(out / "brand.inline.min.css", minify(head + fonts_css(f"{SITE}/{sid}/v{major}/fonts/") + tok + comps))
+    write(out / "brand.inline.min.css", minify(head + fonts_css(f"{SITE}/{sid}/v{major}/fonts/", fonts) + tok + comps))
     write(out / "tokens.css", tok)
     write(out / "tokens.json", (sysdir / "tokens.json").read_text())
     write(out / "DESIGN.md", (sysdir / "DESIGN.md").read_text())

@@ -7,6 +7,7 @@ Before building UI for a site that uses one of these systems: read its DESIGN.md
 ## Systems
 
 - [Personal brand](https://design.rr2.dev/personal/v1/DESIGN.md): Calm paper-and-ink pages with a raspberry accent. Used by rr2.dev, notes.rr2.dev and resume.rr2.dev. Prefix `pb-`. CSS: https://design.rr2.dev/personal/v1/brand.css
+- [Rooms](https://design.rr2.dev/rooms/v1/DESIGN.md): Dawn haze, teak ink and one film-orange line, for walking through 3D rooms on a phone. Used by rooms.rr2.dev. Prefix `rm-`. CSS: https://design.rr2.dev/rooms/v1/brand.css
 
 ## Tools
 

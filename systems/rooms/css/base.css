@@ -1,0 +1,22 @@
+/* ---- Base ----
+   Opt in with class="rm" on <html>, so the system never fights a page's own CSS. */
+.rm { background: var(--rm-haze); color: var(--rm-ink); font: 400 var(--rm-size-body)/var(--rm-leading-body) var(--rm-font-ui);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+body.rm, .rm body { margin: 0; }
+.rm *, .rm *::before, .rm *::after { box-sizing: border-box; }
+.rm [hidden] { display: none !important; }
+:where(.rm) a { color: inherit; }
+:where(.rm) img { max-width: 100%; height: auto; }
+.rm :focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 3px; }
+
+/* The page column: one 960px column with 20px gutters */
+.rm-wrap { width: min(100% - var(--rm-layout-gutter) * 2, var(--rm-layout-column)); margin: 0 auto;
+  padding: var(--rm-space-14) 0 var(--rm-space-18); }
+
+/* Screen-reader only */
+.rm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm *, .rm *::before, .rm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

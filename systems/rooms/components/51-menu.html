@@ -1,0 +1,13 @@
+<!--
+name: Menu
+group: Navigation
+summary: The menu sheet: settings and links as full-width rows with hairlines between them.
+rules:
+- Settings first (time of day, sound, ceilings), then links (the place's page, share).
+- Rows are 54px tall. Links are <a class="rm-row">, settings hold their control on the right.
+-->
+<div>
+  <div class="rm-row"><span id="m-sound">Sound</span><button class="rm-switch" type="button" role="switch" aria-checked="false" aria-labelledby="m-sound"></button></div>
+  <a class="rm-row" href="#">About this place<span aria-hidden="true">›</span></a>
+  <button class="rm-row" type="button">Share<span aria-hidden="true">›</span></button>
+</div>

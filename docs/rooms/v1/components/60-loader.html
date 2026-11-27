@@ -1,0 +1,17 @@
+<!--
+name: Loading line
+group: Signature
+summary: While the 3D view loads: the place's name, and one short orange line at a time about getting the place ready.
+rules:
+- Seven lines, each a small domestic chore ("Switching on the lights…"), 1.6s apart. They rotate in CSS, so they keep moving while the page is busy.
+- The lines are decoration: aria-hidden, with a real "Loading" in rm-sr for screen readers.
+- The only place the accent is used for text.
+- Remove the loader on the first frame the 3D view draws.
+-->
+<div class="rm-stage" style="min-height:200px">
+  <div class="rm-loader" role="status">
+    <p class="rm-name" style="margin:0">A city flat</p>
+    <span class="rm-sr">Loading</span>
+    <p class="rm-quips" aria-hidden="true"><span style="animation-delay:0s">Unlocking the front door…</span><span style="animation-delay:1.6s">Switching on the lights…</span><span style="animation-delay:3.2s">Opening the blinds…</span><span style="animation-delay:4.8s">Fluffing the pillows…</span><span style="animation-delay:6.4s">Starting the kettle…</span><span style="animation-delay:8s">Turning on the fan…</span><span style="animation-delay:9.6s">Making the bed…</span></p>
+  </div>
+</div>

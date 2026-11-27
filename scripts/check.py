@@ -237,6 +237,8 @@ PAIRS = [
     ("on-accent", "raspberry"), ("on-accent", "raspberry-strong"), ("on-accent", "slate"), ("on-accent", "slate-strong"),
     ("on-accent", "amber"), ("on-accent", "green"), ("on-accent", "muted"),
     ("paper", "ink"),
+    # rooms
+    ("ink", "haze"), ("muted", "haze"), ("muted", "glass"), ("on-ink", "ink"),
 ]
 
 

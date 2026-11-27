@@ -15,7 +15,8 @@ The pages on the site are review sheets for people: live previews, light and dar
 
 | System | Prefix | Version | Used by |
 |---|---|---|---|
-| [personal](https://design.rr2.dev/personal/) | `pb-` | 1.0.0 | rr2.dev, notes.rr2.dev, resume.rr2.dev |
+| [personal](https://design.rr2.dev/personal/) | `pb-` | 1.2.0 | rr2.dev, notes.rr2.dev, resume.rr2.dev |
+| [rooms](https://design.rr2.dev/rooms/) | `rm-` | 1.0.0 | rooms.rr2.dev (documented; the site still uses its own CSS) |
 
 ## Use a system in a site
 
@@ -37,7 +38,8 @@ For self-contained single-file pages, paste `brand.inline.min.css` into a `<styl
 
 ```
 systems/<id>/
-  system.json        name, prefix, version, status, palette
+  system.json        name, prefix, version, status, palette, and the system's build settings
+                     (css_order, fonts, DESIGN.md aliases and components, review-page swatches); Personal's are the defaults
   tokens.json        source of truth: colours (light/dark), type, spacing, radius, shadow, motion
   design.src.md      hand-written DESIGN.md prose, with markers the build fills
   DESIGN.md          generated, committed so agents can read it from the repo too

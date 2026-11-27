@@ -1,0 +1,13 @@
+<!--
+name: Time of day
+group: Forms
+summary: A row of small pills to pick the light: morning, midday, evening, night.
+rules:
+- Four choices at most, one pressed (aria-pressed="true").
+- Sits at the end of a menu row labelled "Time of day".
+-->
+<div class="rm-row"><span>Time of day</span>
+  <div class="rm-times" role="group" aria-label="Time of day">
+    <button type="button" aria-pressed="false">Morning</button><button type="button" aria-pressed="true">Midday</button><button type="button" aria-pressed="false">Evening</button><button type="button" aria-pressed="false">Night</button>
+  </div>
+</div>

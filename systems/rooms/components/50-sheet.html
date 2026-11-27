@@ -1,0 +1,20 @@
+<!--
+name: Sheet
+group: Feedback
+summary: The welcome and menus: a native <dialog> that slides up from the bottom, with a grab bar.
+rules:
+- Open with showModal(). Close with a <form method="dialog"> button, so Escape works.
+- Title in rm-sheet-title, one muted sentence, then rm-big choices: one dark, the rest outlined in a pair.
+- A round is-outline button in the top corner (rm-corner) for one quick setting, like sound.
+-->
+<dialog class="rm-sheet" id="welcome" aria-labelledby="welcome-title">
+  <div class="rm-grab" aria-hidden="true"></div>
+  <h2 class="rm-sheet-title" id="welcome-title">A city flat</h2>
+  <p>Rebuilt in 3D from a phone scan. Pick how you'd like to see it.</p>
+  <button class="rm-round is-outline rm-corner" type="button" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button>
+  <form method="dialog">
+    <button class="rm-big is-dark" value="tour">Take the walkthrough</button>
+    <div class="rm-pair"><button class="rm-big" value="above">From above</button><button class="rm-big" value="walk">Walk</button></div>
+  </form>
+</dialog>
+<button class="rm-btn is-secondary" type="button" onclick="document.getElementById('welcome').showModal()">Open sheet</button>
