@@ -1,0 +1,26 @@
+<!--
+name: Question form
+group: Forms
+summary: The landing page's short form on a grey card: chip questions, one text field, and a big send button.
+rules:
+- Each question is a <fieldset> with its <legend class="pk-label">. Required marks are a red star, with "(required)" for screen readers.
+- Fields are light panels with a soft navy edge that turns solid on focus. Placeholders are examples, never instructions.
+- Errors are one short red line above the button, saying what to fix.
+- Say plainly what happens with the answers, and keep a hidden honeypot field for spam.
+-->
+<div class="pk-card is-pause is-scroll">
+  <form class="pk-form" onsubmit="return false">
+    <div class="pk-form-top"><span class="pk-eyebrow">Tell me what you think</span><button class="pk-close" type="button" aria-label="Close">×</button></div>
+    <h2 class="pk-h2">Would you pay for it?</h2>
+    <fieldset class="pk-field">
+      <legend class="pk-label"><span>Would you use it? <span class="pk-req" aria-hidden="true">*</span><span class="pk-sr"> (required)</span></span></legend>
+      <div class="pk-chips"><button class="pk-chip" type="button" aria-pressed="true">Yes</button><button class="pk-chip" type="button" aria-pressed="false">Maybe</button><button class="pk-chip" type="button" aria-pressed="false">Just looking</button></div>
+    </fieldset>
+    <div class="pk-field">
+      <label class="pk-label" for="pk-ex-note">Anything else? <span class="pk-hint">Optional</span></label>
+      <textarea class="pk-input" id="pk-ex-note" placeholder="A feature you'd want"></textarea>
+    </div>
+    <p class="pk-error">Pick an answer for "Would you use it?"</p>
+    <button class="pk-btn" type="submit">Send</button>
+  </form>
+</div>

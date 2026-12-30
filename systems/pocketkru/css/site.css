@@ -1,0 +1,19 @@
+/* ---- Public pages ----
+   The top bar and footer sit straight on the navy frame, in cream. */
+.pk-top { display: flex; justify-content: space-between; align-items: center; gap: var(--pk-space-5); padding: var(--pk-space-5) var(--pk-space-3) var(--pk-space-3); color: var(--pk-on-ink); }
+.pk-brand { display: inline-flex; align-items: center; gap: var(--pk-space-4); color: inherit; text-decoration: none;
+  font-size: var(--pk-size-title); font-weight: 700; letter-spacing: 0.02em; }
+.pk-brand img { display: block; border-radius: var(--pk-radius-md); }
+.pk-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--pk-space-5); padding: 14px var(--pk-space-3) var(--pk-space-7);
+  color: var(--pk-soft); font-size: var(--pk-size-small); }
+.pk-footer p { margin: 0; }
+.pk-footer a { color: var(--pk-on-ink); text-underline-offset: 3px; }
+
+/* Tablets and desktops: the whole screen is the card, numbers grow with it */
+@media (min-width: 700px) and (min-height: 600px) {
+  .pk-wrap:not(.is-wide) { max-width: none; padding: var(--pk-layout-top) var(--pk-space-6) var(--pk-layout-bottom); }
+  .pk-card { padding: var(--pk-space-12) var(--pk-space-14) var(--pk-space-10); gap: var(--pk-space-6); }
+  .pk-timer, .pk-timer.is-small { font-size: min(26vh, 34vw); }
+  .pk-count { font-size: min(44vh, 60vw); }
+  .pk-btn { min-height: 84px; }
+}

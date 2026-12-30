@@ -1,0 +1,22 @@
+<!--
+name: Start screen panels
+group: Content
+summary: The paper card before a workout: the date, the plan as coloured rows, the month's days, and the last session.
+rules:
+- Each plan row has a bar in its phase colour (pk-plan-bar is-warm, is-work, is-rest, is-cool), an icon, the name and one detail line.
+- The month: one dot per day, filled navy on days trained, past days grey. Give it role="img" and an aria-label.
+- Panels sit on the paper card with 18px corners. A panel that opens something is a <button class="pk-panel">.
+-->
+<div class="pk-card is-scroll">
+  <p class="pk-h2">Wed <span class="pk-muted">30 Dec</span></p>
+  <div class="pk-panel">
+    <div class="pk-plan-row"><i class="pk-plan-bar is-warm"></i><svg class="pk-icon" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="6" r="3.4"/><path d="M20 10 L19 24 L13 37 M19 24 L26 36 M20 14 L13 21 M20 14 L27 20"/></svg><span><span class="pk-plan-name">Warm up</span><span class="pk-plan-detail">5 min</span></span></div>
+    <div class="pk-plan-row"><i class="pk-plan-bar is-work"></i><svg class="pk-icon" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="33" cy="17" r="3.4"/><path d="M29 20 L4 30 M27 21 L27 32 M2 32 L38 32"/></svg><span><span class="pk-plan-name">Circuit</span><span class="pk-plan-detail">5 rounds of 3 min, 1 min rest</span></span></div>
+    <div class="pk-plan-row"><i class="pk-plan-bar is-cool"></i><svg class="pk-icon" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="6" r="3.4"/><path d="M20 10 L19 24 L13 37 M19 24 L26 36 M20 14 L13 21 M20 14 L27 20"/></svg><span><span class="pk-plan-name">Cool down</span><span class="pk-plan-detail">4 min</span></span></div>
+  </div>
+  <button class="pk-panel" type="button" aria-label="December: 6 workouts. Open history">
+    <span class="pk-title">December</span>
+    <span class="pk-month" role="img" aria-label="Days trained this month"><i class="is-past"></i><i class="is-trained"></i><i class="is-past"></i><i class="is-past"></i><i class="is-trained"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-trained"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-trained"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-trained"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-past"></i><i class="is-trained"></i><i class="is-past"></i><i class="is-past"></i><i></i><i></i></span>
+  </button>
+  <div class="pk-foot"><button class="pk-btn" type="button">Start workout</button></div>
+</div>

@@ -1,0 +1,15 @@
+<!--
+name: Timer
+group: Data
+summary: The big clock, one span per digit so the numbers never shift, with the phase's progress under it.
+rules:
+- Count down, as minutes:seconds. Each digit in its own <span> and the colon in span.is-colon.
+- role="timer" with an aria-label. The progress bar's width is the share of the phase done.
+- is-small for long phases that show hours. The countdown before a section is pk-count, a single number.
+-->
+<div class="pk-card is-rest" style="min-height:0">
+  <div class="pk-head"><span class="pk-word">Rest</span><span class="pk-head-right">2 of 5</span></div>
+  <div class="pk-timer" role="timer" aria-label="Time left"><span>0</span><span class="is-colon">:</span><span>4</span><span>5</span></div>
+  <div class="pk-progress"><i style="width:25%"></i></div>
+  <div class="pk-cue"><svg class="pk-icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="6" r="3.4"/><path d="M20 10 L19 24 L13 37 M19 24 L26 36 M20 14 L13 21 M20 14 L27 20"/></svg><span><b>Circuit, round 3 is next</b><span class="pk-cue-sub">Shake out your arms</span></span></div>
+</div>

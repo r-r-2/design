@@ -159,3 +159,5 @@
   .sg-vid.is-tall { max-width: 60%; }
 }
 .sg-preview .rm-sheet:not([open]) { position: relative; inset: auto; display: block; margin: 0 0 var(--pb-space-4); }
+/* PocketKru has one look: its foundation panels sit on its own paper card in both hub themes, so labels take the card's ink */
+.sg-preview.pk .pb-label { color: inherit; }

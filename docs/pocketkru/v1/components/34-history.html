@@ -1,0 +1,20 @@
+<!--
+name: History
+group: Content
+summary: A month of workouts: totals on top, then one row per workout with its rounds as dots and how it felt.
+rules:
+- Totals are three numbers with a short label under each. Rows are newest first; tapping one opens its detail.
+- Round dots show the result: is-full, is-most, is-half, or an empty ring for skipped. Explain them once in pk-legend.
+- The feel tag is outlined, never filled. Times are local; the date is the row's title.
+-->
+<div class="pk-card is-scroll">
+  <button class="pk-back" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>History</button>
+  <div class="pk-panel pk-stats"><div><b>6</b><span>workouts</span></div><div><b>3 h 4 m</b><span>active</span></div><div><b>27</b><span>rounds</span></div></div>
+  <div class="pk-panel pk-hist">
+    <button class="pk-hist-row" type="button"><span class="pk-hist-top"><b>Sun 27 Dec</b><span>7:02 to 7:33 am</span></span>
+      <span class="pk-hist-bot"><span class="pk-rdots"><i class="is-full"></i><i class="is-full"></i><i class="is-most"></i><i class="is-half"></i><i></i></span><span class="pk-feel">Good</span></span></button>
+    <button class="pk-hist-row" type="button"><span class="pk-hist-top"><b>Sun 20 Dec</b><span>6:48 to 7:20 am</span></span>
+      <span class="pk-hist-bot"><span class="pk-rdots"><i class="is-full"></i><i class="is-full"></i><i class="is-full"></i><i class="is-full"></i><i class="is-full"></i></span><span class="pk-feel">Hard</span></span></button>
+  </div>
+  <p class="pk-legend"><span><span class="pk-rdots"><i class="is-full"></i></span>Full</span><span><span class="pk-rdots"><i class="is-most"></i></span>Most</span><span><span class="pk-rdots"><i class="is-half"></i></span>Half</span><span><span class="pk-rdots"><i></i></span>Skipped</span></p>
+</div>

@@ -1,0 +1,16 @@
+<!--
+name: Chips
+group: Forms
+summary: Pick one of a few short answers. The picked chip fills navy.
+rules:
+- Buttons with aria-pressed, one group per question. Labels are one or two words: "Easy", "Good", "Hard".
+- On a read-only screen use <span class="pk-chip is-on"> for the answer and hide the group from screen readers, with the answer in the group's aria-label.
+-->
+<div class="pk-card is-done" style="min-height:0">
+  <p class="pk-title">How did it feel?</p>
+  <div class="pk-chips">
+    <button class="pk-chip" type="button" aria-pressed="false">Easy</button>
+    <button class="pk-chip" type="button" aria-pressed="true">Good</button>
+    <button class="pk-chip" type="button" aria-pressed="false">Hard</button>
+  </div>
+</div>

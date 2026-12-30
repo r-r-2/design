@@ -1,0 +1,18 @@
+<!--
+name: Buttons
+group: Actions
+summary: One solid navy button per card for the next thing to do; links on public pages look the same at a smaller size.
+rules:
+- One pk-btn per card, full width, at the bottom. Its label is a short verb: "Start workout", "Round done", "Save workout".
+- On public pages use pk-cta for links: solid for the main one, is-ghost for the second. is-light goes on the navy frame (Log in).
+- Use <a> to go somewhere and <button type="button"> to do something.
+- 6px corners, never pills. Every tap target is at least 44px tall.
+-->
+<div class="pk-card is-done" style="min-height:320px">
+  <div class="pk-foot">
+    <button class="pk-btn" type="button">Save workout</button>
+  </div>
+</div>
+<div class="pk-poster" style="min-height:0;margin-top:10px">
+  <div class="pk-ctas"><a class="pk-cta" href="#">Try the demo</a><button class="pk-cta is-ghost" type="button">I'd use this</button></div>
+</div>

@@ -1,0 +1,50 @@
+/* ---- The kru ----
+   The stick-figure coach: navy lines, 3.6 wide with round ends, on a 60 by 70 grid. Each phase has its own pose, on a short loop.
+   Shapes use currentColor, so the figure is navy on cards and cream on the frame (add is-light). */
+.pk-fig { display: block; overflow: visible; color: var(--pk-ink); }
+.pk-fig.is-light { color: var(--pk-on-ink); }
+.pk-fig * { transform-box: view-box; }
+.pk-fig path, .pk-fig circle { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.pk-fig .is-solid { fill: currentColor; stroke: none; }
+.pk-fig .pk-m-spark { fill: var(--pk-spark); stroke-width: 1.4; }
+
+.pk-m-sway { transform-origin: 31px 28px; animation: pk-sway var(--pk-motion-sway) ease-in-out infinite; }
+.pk-m-jab-on { animation: pk-on var(--pk-motion-jab) step-end infinite; }
+.pk-m-jab-off { animation: pk-off var(--pk-motion-jab) step-end infinite; }
+.pk-m-push-on { animation: pk-on var(--pk-motion-push) step-end infinite; }
+.pk-m-push-off { animation: pk-off var(--pk-motion-push) step-end infinite; }
+.pk-m-walk-on { animation: pk-on var(--pk-motion-walk) step-end infinite; }
+.pk-m-walk-off { animation: pk-off var(--pk-motion-walk) step-end infinite; }
+.pk-m-arm-l { transform-origin: 30px 25px; animation: pk-arm-l var(--pk-motion-breath) ease-in-out infinite; }
+.pk-m-arm-r { transform-origin: 30px 25px; animation: pk-arm-r var(--pk-motion-breath) ease-in-out infinite; }
+.pk-m-lift { animation: pk-lift var(--pk-motion-breath) ease-in-out infinite; }
+.pk-m-breath { animation: pk-breath var(--pk-motion-breath) ease-in-out infinite; }
+.pk-m-tap { transform-origin: 35px 66px; animation: pk-tap var(--pk-motion-tap) ease-in-out infinite; }
+.pk-m-dot { opacity: 0; animation: pk-dots var(--pk-motion-sway) infinite; }
+.pk-m-dot.is-2 { animation-delay: var(--pk-motion-beat); }
+.pk-m-dot.is-3 { animation-delay: calc(var(--pk-motion-beat) * 2); }
+.pk-m-hop { animation: pk-hop var(--pk-motion-push) ease-in-out infinite; }
+.pk-m-spark { animation: pk-twinkle var(--pk-motion-twinkle) ease-in-out infinite; }
+.pk-m-spark.is-2 { animation-delay: var(--pk-motion-half); }
+.pk-m-spark.is-3 { animation-delay: calc(var(--pk-motion-half) * 2); }
+
+@keyframes pk-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(7deg); } }
+@keyframes pk-on { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pk-off { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes pk-arm-l { 0%, 100% { transform: rotate(0); } 40%, 50% { transform: rotate(55deg); } }
+@keyframes pk-arm-r { 0%, 100% { transform: rotate(0); } 40%, 50% { transform: rotate(-55deg); } }
+@keyframes pk-lift { 0%, 100% { transform: translateY(0); } 40%, 50% { transform: translateY(-2px); } }
+@keyframes pk-breath { 0%, 30%, 100% { opacity: 0.15; } 45%, 60% { opacity: 1; } }
+@keyframes pk-tap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-18deg); } }
+@keyframes pk-dots { 0%, 15% { opacity: 0; } 25%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pk-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes pk-twinkle { 0%, 100% { transform: scale(0.4) rotate(0); opacity: 0.3; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+
+/* Exercise icons: the same line style, 2.6 wide on a 40 by 40 grid */
+.pk-icon path, .pk-icon circle, .pk-icon rect { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pk-icon .is-solid { fill: currentColor; stroke: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hold each two-frame pose on its first frame */
+  .pk-m-jab-off, .pk-m-push-off, .pk-m-walk-off { display: none; }
+}

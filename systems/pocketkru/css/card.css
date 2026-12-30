@@ -1,0 +1,49 @@
+/* ---- Cards ----
+   Flat poster cards inside the navy frame, one colour per phase. Navy text on every card. */
+.pk-card { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--pk-space-5);
+  padding: var(--pk-space-8) var(--pk-space-8) var(--pk-space-6); border-radius: var(--pk-radius-md); background: var(--pk-paper); color: var(--pk-ink); }
+.pk-card.is-warm { background: var(--pk-warm); }
+.pk-card.is-work { background: var(--pk-work); }
+.pk-card.is-rest { background: var(--pk-rest); }
+.pk-card.is-cool { background: var(--pk-cool); }
+.pk-card.is-pause { background: var(--pk-pause); }
+.pk-card.is-done { background: var(--pk-done); }
+/* A short flash of cream inside the edge, as a round ends */
+.pk-card.is-pulse { box-shadow: var(--pk-shadow-pulse); }
+/* Reading screens (start, history, detail) scroll as a whole page */
+.pk-card.is-scroll { flex: 1 0 auto; overflow: visible; }
+
+/* Top of a workout card: phase word and round count */
+.pk-head { display: flex; justify-content: space-between; align-items: center; gap: var(--pk-space-5); }
+.pk-head-right { font-size: var(--pk-size-title); font-weight: 500; }
+/* Bottom of a card: "Next: …", the main button with the kru standing on it, the controls */
+.pk-foot { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: var(--pk-space-4); }
+.pk-meta { min-height: 22px; padding-right: 96px; font-size: var(--pk-size-body); font-weight: 500; opacity: 0.8; }
+
+/* Landing hero: a big orange poster */
+.pk-poster { position: relative; display: flex; flex-direction: column; gap: var(--pk-space-6); min-height: 420px;
+  padding: var(--pk-space-10) var(--pk-space-8) var(--pk-space-8); border-radius: var(--pk-radius-md); background: var(--pk-work); color: var(--pk-ink); }
+.pk-poster-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--pk-space-5); margin-top: auto; padding-top: var(--pk-space-7); }
+
+/* Phase tiles: the four phases side by side on the landing page */
+.pk-phases { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pk-space-4); }
+.pk-tile { display: flex; flex-direction: column; gap: var(--pk-space-2); min-height: 200px; padding: var(--pk-space-6) var(--pk-space-6) var(--pk-space-5);
+  border-radius: var(--pk-radius-md); background: var(--pk-paper); color: var(--pk-ink); }
+.pk-tile.is-warm { background: var(--pk-warm); }
+.pk-tile.is-work { background: var(--pk-work); }
+.pk-tile.is-rest { background: var(--pk-rest); }
+.pk-tile.is-cool { background: var(--pk-cool); }
+.pk-tile.is-pause { background: var(--pk-pause); }
+.pk-tile.is-done { background: var(--pk-done); }
+.pk-tile-num { font-size: var(--pk-size-h2); font-weight: 500; line-height: 0.95; letter-spacing: var(--pk-tracking-number); font-variant-numeric: tabular-nums; }
+.pk-tile-fig { margin-top: auto; align-self: flex-end; line-height: 0; }
+
+/* Panels: rounded light boxes on a paper card */
+.pk-panel { display: flex; flex-direction: column; gap: var(--pk-space-3); padding: var(--pk-space-6) var(--pk-space-6);
+  border-radius: var(--pk-radius-lg); background: var(--pk-panel); color: var(--pk-ink); }
+button.pk-panel { width: 100%; border: 0; text-align: left; cursor: pointer; }
+
+@media (min-width: 900px) {
+  .pk-phases { grid-template-columns: repeat(4, 1fr); gap: var(--pk-space-5); }
+  .pk-poster { min-height: 500px; padding: var(--pk-space-14) var(--pk-space-10) var(--pk-space-10); }
+}

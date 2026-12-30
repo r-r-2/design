@@ -1,0 +1,24 @@
+/* ---- Type ----
+   One font, Jost. Numbers are huge and even-width so they read from the floor. */
+.pk-timer { margin: 0 0 0 -6px; font-size: var(--pk-size-timer); font-weight: 500; line-height: var(--pk-leading-timer);
+  letter-spacing: var(--pk-tracking-number); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pk-timer span { display: inline-block; width: 0.58em; text-align: center; }
+.pk-timer span.is-colon { width: 0.3em; }
+.pk-timer.is-small { font-size: var(--pk-size-big); }
+.pk-big { font-size: var(--pk-size-big); font-weight: 500; line-height: var(--pk-leading-timer); letter-spacing: var(--pk-tracking-number);
+  font-variant-numeric: tabular-nums; }
+.pk-count { margin: auto 0; font-size: var(--pk-size-count); font-weight: 600; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+
+.pk-h1 { margin: 0; font-size: clamp(var(--pk-size-h1-sm), 9vw, var(--pk-size-h1)); font-weight: 600; line-height: 0.98;
+  letter-spacing: var(--pk-tracking-heading); text-wrap: balance; }
+.pk-h2 { margin: 0; font-size: var(--pk-size-h2); font-weight: 600; line-height: var(--pk-leading-tight); text-wrap: balance; }
+.pk-title { margin: 0; font-size: var(--pk-size-title); font-weight: 600; line-height: var(--pk-leading-snug); }
+.pk-word { font-size: var(--pk-size-title); font-weight: 700; line-height: var(--pk-leading-snug); letter-spacing: var(--pk-tracking-label);
+  text-transform: uppercase; display: inline-flex; align-items: center; gap: var(--pk-space-3); }
+.pk-lede { margin: 0; max-width: 40ch; font-size: var(--pk-size-lede); line-height: 1.35; }
+.pk-body { margin: 0; font-size: var(--pk-size-body); line-height: var(--pk-leading-body); }
+.pk-small { margin: 0; font-size: var(--pk-size-small); line-height: var(--pk-leading-body); }
+.pk-eyebrow { margin: 0; font-size: var(--pk-size-caption); font-weight: 700; line-height: var(--pk-leading-snug);
+  letter-spacing: var(--pk-tracking-label); text-transform: uppercase; }
+.pk-muted { color: var(--pk-muted); }
+.pk-link { color: inherit; font-weight: 600; text-underline-offset: 3px; }

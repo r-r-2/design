@@ -1,0 +1,249 @@
+{
+  "id": "pocketkru",
+  "name": "PocketKru",
+  "title": "PocketKru",
+  "description": "A navy frame around flat poster cards, one colour per workout phase, huge numbers and a stick-figure kru. Used by pocketkru.rr2.dev.",
+  "owner": "Rahul Ravikumar",
+  "prefix": "pk",
+  "version": "1.0.0",
+  "status": "stable",
+  "used_by": [
+    "pocketkru.rr2.dev"
+  ],
+  "palette_tokens": [
+    "work",
+    "ink",
+    "warm",
+    "rest",
+    "done"
+  ],
+  "css_order": [
+    "base",
+    "type",
+    "card",
+    "data",
+    "controls",
+    "forms",
+    "site",
+    "kru"
+  ],
+  "fonts": [
+    [
+      "Jost",
+      "jost.woff2",
+      "400 700"
+    ]
+  ],
+  "design_aliases": {
+    "primary": "work",
+    "secondary": "rest",
+    "tertiary": "warm",
+    "neutral": "paper",
+    "on-surface": "ink",
+    "error": "danger"
+  },
+  "spacing_names": {
+    "1": "xs",
+    "2": "xs-plus",
+    "3": "sm",
+    "4": "sm-plus",
+    "5": "md-minus",
+    "6": "md",
+    "7": "md-plus",
+    "8": "lg",
+    "10": "lg-plus",
+    "12": "xl",
+    "14": "xxl"
+  },
+  "layout_names": {
+    "column": "column",
+    "wide": "wide",
+    "gutter": "frame",
+    "tap": "tap",
+    "button": "button"
+  },
+  "design_components": {
+    "page": {
+      "backgroundColor": "{colors.ink}",
+      "textColor": "{colors.on-ink}",
+      "typography": "{typography.body-md}"
+    },
+    "card-reading": {
+      "backgroundColor": "{colors.neutral}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}",
+      "padding": "22px"
+    },
+    "card-warm-up": {
+      "backgroundColor": "{colors.warm}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}"
+    },
+    "card-work": {
+      "backgroundColor": "{colors.work}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}"
+    },
+    "card-rest": {
+      "backgroundColor": "{colors.rest}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}"
+    },
+    "card-cool-down": {
+      "backgroundColor": "{colors.cool}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}"
+    },
+    "card-paused": {
+      "backgroundColor": "{colors.pause}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}"
+    },
+    "card-done": {
+      "backgroundColor": "{colors.done}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}"
+    },
+    "timer": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.display-timer}"
+    },
+    "big-number": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.display-number}"
+    },
+    "phase-word": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.label-phase}"
+    },
+    "button": {
+      "backgroundColor": "{colors.ink}",
+      "textColor": "{colors.on-ink}",
+      "typography": "{typography.button}",
+      "rounded": "{rounded.md}",
+      "height": "68px"
+    },
+    "control": {
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}",
+      "height": "56px"
+    },
+    "chip-selected": {
+      "backgroundColor": "{colors.ink}",
+      "textColor": "{colors.panel}",
+      "rounded": "{rounded.md}",
+      "height": "44px"
+    },
+    "panel": {
+      "backgroundColor": "{colors.panel}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.lg}",
+      "padding": "16px"
+    },
+    "panel-detail": {
+      "textColor": "{colors.muted}",
+      "typography": "{typography.body-sm}"
+    },
+    "row-divider": {
+      "backgroundColor": "{colors.rule}",
+      "height": "1px"
+    },
+    "danger-action": {
+      "backgroundColor": "{colors.danger}",
+      "textColor": "{colors.spot}",
+      "rounded": "{rounded.md}"
+    },
+    "current-round": {
+      "backgroundColor": "{colors.spot}",
+      "rounded": "{rounded.full}",
+      "width": "14px"
+    },
+    "footer": {
+      "textColor": "{colors.soft}",
+      "typography": "{typography.body-sm}"
+    },
+    "kru-sparkle": {
+      "backgroundColor": "{colors.spark}"
+    },
+    "eyebrow": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.label-sm}"
+    },
+    "headline": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.headline-display}"
+    },
+    "section-title": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.headline-md}"
+    },
+    "plan-name": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.title}"
+    },
+    "lede": {
+      "textColor": "{colors.ink}",
+      "typography": "{typography.body-lg}"
+    },
+    "history-card": {
+      "backgroundColor": "{colors.paper}",
+      "textColor": "{colors.ink}",
+      "rounded": "{rounded.md}",
+      "padding": "18px"
+    },
+    "progress-track": {
+      "backgroundColor": "{colors.line}",
+      "rounded": "{rounded.full}",
+      "height": "10px"
+    }
+  },
+  "swatch_groups": [
+    [
+      "Frame and paper",
+      [
+        "ink",
+        "on-ink",
+        "soft",
+        "paper",
+        "panel",
+        "line",
+        "rule"
+      ]
+    ],
+    [
+      "One colour per phase",
+      [
+        "warm",
+        "work",
+        "rest",
+        "cool",
+        "pause",
+        "done"
+      ]
+    ],
+    [
+      "Signals",
+      [
+        "danger",
+        "spot",
+        "spark"
+      ]
+    ]
+  ],
+  "text_tokens": [
+    "ink",
+    "muted",
+    "danger"
+  ],
+  "type_samples": {
+    "pk-timer": "<span class=\"pk-timer\"><span>0</span><span class=\"is-colon\">:</span><span>4</span><span>5</span></span>",
+    "pk-big": "<span class=\"pk-big\">29</span>",
+    "pk-word": "<span class=\"pk-word\">Cool down</span>",
+    "pk-eyebrow": "<span class=\"pk-eyebrow\">Tell me what you think</span>"
+  },
+  "shadow_samples": [
+    "pulse"
+  ],
+  "space_note": "Spacing from 4px to 44px, 6px corners on cards and buttons, 18px on panels, and every tap at least 44px.",
+  "foundation_class": "pk pk-card"
+}

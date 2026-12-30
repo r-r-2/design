@@ -1,0 +1,53 @@
+/* ---- Controls ----
+   One solid navy main button per card; everything else is a navy outline. 6px corners, never pills. */
+.pk-btn, .pk-cta, .pk-ctl, .pk-option, .pk-chip, .pk-back {
+  font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; text-decoration: none; }
+.pk-btn:active, .pk-cta:active, .pk-ctl:active { transform: translateY(1px); }
+
+/* The main button: full width, at the bottom of the card */
+.pk-btn { position: relative; width: 100%; min-height: var(--pk-layout-button); border-radius: var(--pk-radius-md);
+  background: var(--pk-ink); color: var(--pk-on-ink); font-size: var(--pk-size-button); font-weight: 600; line-height: var(--pk-leading-snug);
+  display: inline-flex; align-items: center; justify-content: center; }
+.pk-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pk-btn:focus-visible { outline-color: var(--pk-ink); }
+/* The kru stands on the main button */
+.pk-btn-wrap { position: relative; }
+.pk-on-btn { position: absolute; right: 30px; top: -100px; line-height: 0; pointer-events: none; }
+
+/* Links that look like buttons, on the landing page */
+.pk-ctas { display: flex; flex-wrap: wrap; gap: var(--pk-space-4); }
+.pk-cta { min-height: 60px; padding: 0 var(--pk-space-10); border-radius: var(--pk-radius-md); background: var(--pk-ink); color: var(--pk-on-ink);
+  font-size: var(--pk-size-title); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.pk-cta.is-ghost { background: transparent; color: var(--pk-ink); box-shadow: inset 0 0 0 2px var(--pk-ink); }
+.pk-cta.is-light { background: transparent; color: var(--pk-on-ink); box-shadow: inset 0 0 0 2px var(--pk-on-ink); min-height: var(--pk-layout-tap);
+  padding: 0 var(--pk-space-7); font-size: var(--pk-size-body); }
+
+/* Back, Pause, Skip: three equal outline buttons under the main one */
+.pk-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pk-space-3); margin-top: var(--pk-space-4); }
+.pk-controls.is-one { grid-template-columns: 1fr; }
+.pk-controls.is-two { grid-template-columns: 1fr 1fr; }
+.pk-ctl { min-height: 56px; border-radius: var(--pk-radius-md); box-shadow: inset 0 0 0 2px var(--pk-ink);
+  font-size: var(--pk-size-control); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: var(--pk-space-2); }
+.pk-ctl.is-pause { background: var(--pk-line); }
+.pk-ctl.is-danger { background: var(--pk-danger); box-shadow: none; color: var(--pk-spot); }
+.pk-ctl svg { width: 20px; height: 20px; }
+
+/* A list of ways out of a pause */
+.pk-options { display: flex; flex-direction: column; }
+.pk-options-label { padding: var(--pk-space-1) 0 var(--pk-space-2); font-size: var(--pk-size-body); opacity: 0.8; }
+.pk-option { width: 100%; min-height: 50px; padding: 0 var(--pk-space-2); border-top: 1.5px solid var(--pk-line);
+  font-size: var(--pk-size-lede); font-weight: 500; text-align: left; }
+.pk-option.is-danger { color: var(--pk-danger); }
+
+/* Chips: pick one; the picked one fills navy */
+.pk-chips { display: flex; flex-wrap: wrap; gap: var(--pk-space-2); }
+.pk-chip { flex: 1 0 auto; min-height: var(--pk-layout-tap); padding: 0 var(--pk-space-6); border-radius: var(--pk-radius-md);
+  box-shadow: inset 0 0 0 2px var(--pk-ink); font-size: var(--pk-size-chip); font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; }
+.pk-chip[aria-pressed="true"], .pk-chip.is-on { background: var(--pk-ink); color: var(--pk-panel); }
+
+/* Back to the list, on reading screens */
+.pk-back { min-height: var(--pk-layout-tap); display: inline-flex; align-items: center; gap: var(--pk-space-2); font-size: var(--pk-size-button); font-weight: 600; }
+.pk-back svg { width: 22px; height: 22px; }
+.pk-del { width: 100%; min-height: 48px; border: 0; background: transparent; color: var(--pk-danger); font: inherit;
+  font-size: var(--pk-size-control); font-weight: 600; cursor: pointer; }

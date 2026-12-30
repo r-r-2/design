@@ -1,0 +1,13 @@
+<!--
+name: Session bar and round dots
+group: Data
+summary: Where you are in the whole workout, and in this section. Navy fills on soft navy tracks.
+rules:
+- The session bar has one segment per section, sized by its length (flex), filled as time passes, with "8:22 of 29:30" under it.
+- Round dots: done rounds filled navy, the current one white with a navy ring, the rest empty rings. Give the row role="img" and an aria-label like "Round 2 of 5".
+- One round only: leave the dots row empty (aria-hidden) so the timer doesn't move.
+-->
+<div class="pk-card is-warm" style="min-height:0">
+  <div class="pk-session"><div class="pk-session-segs"><div class="pk-session-seg" style="flex:5"><i style="width:100%"></i></div><div class="pk-session-seg" style="flex:15"><i style="width:40%"></i></div><div class="pk-session-seg" style="flex:2"><i style="width:0%"></i></div><div class="pk-session-seg" style="flex:5"><i style="width:0%"></i></div></div><span class="pk-session-label">8:22 of 29:30</span></div>
+  <div class="pk-dots" role="img" aria-label="Round 2 of 5"><i class="is-done"></i><i class="is-current"></i><i></i><i></i><i></i></div>
+</div>

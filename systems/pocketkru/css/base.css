@@ -1,0 +1,26 @@
+/* ---- Base ----
+   Opt in with class="pk" on <html>, so the system never fights a page's own CSS.
+   The page itself is the navy frame; everything you read sits on a card inside it. */
+.pk { background: var(--pk-ink); color: var(--pk-on-ink); font: 400 var(--pk-size-body)/var(--pk-leading-body) var(--pk-font-ui);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+body.pk, .pk body { margin: 0; }
+.pk *, .pk *::before, .pk *::after { box-sizing: border-box; }
+.pk [hidden] { display: none !important; }
+:where(.pk) a { color: inherit; }
+:where(.pk) img { max-width: 100%; height: auto; }
+:where(.pk) button, :where(.pk) input, :where(.pk) textarea { font: inherit; color: inherit; }
+.pk :focus-visible { outline: 3px solid var(--pk-on-ink); outline-offset: 2px; }
+.pk-card :focus-visible, .pk-poster :focus-visible { outline-color: var(--pk-ink); }
+
+/* The app column: one 480px phone column inside the frame, clear of the notch and home bar */
+.pk-wrap { width: 100%; max-width: var(--pk-layout-column); min-height: 100%; margin: 0 auto; display: flex; flex-direction: column;
+  gap: var(--pk-space-4); padding: var(--pk-layout-top) var(--pk-layout-frame) var(--pk-layout-bottom); }
+/* Public pages: the same frame, up to 1280px wide */
+.pk-wrap.is-wide { max-width: var(--pk-layout-wide); }
+
+/* Screen-reader only */
+.pk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pk *, .pk *::before, .pk *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

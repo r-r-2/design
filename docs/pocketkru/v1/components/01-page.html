@@ -1,0 +1,28 @@
+<!--
+name: Page
+group: Layout
+summary: The page skeleton: the navy frame, a 480px phone column, and one card that fills it.
+preview: code-only
+rules:
+- Put class="pk" on <html> and load the pinned brand.css. The page itself is the navy frame.
+- An app screen is one pk-card inside pk-wrap. It fills the column; workout screens never scroll.
+- Reading screens (start, history, a workout's detail) add is-scroll to the card, so the page scrolls as a whole.
+- Public pages use pk-wrap is-wide (1280px) with the top bar, then cards, then the footer.
+-->
+<!doctype html>
+<html lang="en" class="pk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13233a">
+  <title>Timer · PocketKru</title>
+  <link rel="stylesheet" href="https://design.rr2.dev/pocketkru/v1/brand.css">
+</head>
+<body>
+  <main class="pk-wrap">
+    <section class="pk-card is-work">
+      <!-- the screen -->
+    </section>
+  </main>
+</body>
+</html>

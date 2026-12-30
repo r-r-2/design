@@ -1,0 +1,17 @@
+<!--
+name: Notice and confirm
+group: Feedback
+summary: A short line about what just happened, and a plain question before anything that can't be undone.
+rules:
+- Notices are one sentence, on the card, with role="status": "Saved on this phone. It will sync when you're back online."
+- Confirm in place, never in a pop-up: the question, then Keep it (outline) and the danger action (is-danger) side by side.
+- Deleting hides a workout everywhere; say what goes, not how.
+-->
+<div class="pk-card is-scroll">
+  <p class="pk-notice" role="status">Saved on this phone. It will sync when you're back online.</p>
+  <div class="pk-confirm">
+    <p>Delete this workout? It goes from your history and totals.</p>
+    <div class="pk-controls is-two" style="margin-top:0"><button class="pk-ctl" type="button">Keep it</button><button class="pk-ctl is-danger" type="button">Delete</button></div>
+  </div>
+  <button class="pk-del" type="button">Delete workout</button>
+</div>

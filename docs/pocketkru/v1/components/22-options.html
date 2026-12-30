@@ -1,0 +1,19 @@
+<!--
+name: Pause options
+group: Actions
+summary: On the paused card: a short question, then ways out as a plain list of rows. Ending the workout is last and red.
+rules:
+- Offer only what makes sense now: restart this round, skip this round or rest, skip to a later section, end and log it.
+- The end option is is-danger and always last. It logs the workout; nothing is ever lost.
+- Rows are at least 50px tall, with a line above each.
+-->
+<div class="pk-card is-pause" style="min-height:0">
+  <div class="pk-head"><span class="pk-word"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><rect width="5" height="18" fill="currentColor"/><rect x="9" width="5" height="18" fill="currentColor"/></svg>Paused</span><span class="pk-head-right">2 of 5</span></div>
+  <div class="pk-options">
+    <div class="pk-options-label">Too tired? Skip ahead.</div>
+    <button class="pk-option" type="button">Restart this round</button>
+    <button class="pk-option" type="button">Skip this round</button>
+    <button class="pk-option" type="button">Skip to cool down</button>
+    <button class="pk-option is-danger" type="button">End workout and log it</button>
+  </div>
+</div>

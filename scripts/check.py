@@ -239,6 +239,10 @@ PAIRS = [
     ("paper", "ink"),
     # rooms
     ("ink", "haze"), ("muted", "haze"), ("muted", "glass"), ("on-ink", "ink"),
+    # pocketkru
+    ("ink", "warm"), ("ink", "work"), ("ink", "rest"), ("ink", "cool"), ("ink", "pause"), ("ink", "done"),
+    ("ink", "panel"), ("muted", "panel"), ("soft", "ink"), ("danger", "paper"), ("danger", "panel"), ("danger", "pause"),
+    ("spot", "danger"),
 ]
 
 

@@ -414,6 +414,7 @@ def review_page(sysm: dict, t: dict, snips: list, systems: list) -> str:
         "{{title}}": esc(sysm["title"]), "{{description}}": esc(sysm["description"]), "{{id}}": sid,
         "{{version}}": sysm["version"], "{{major}}": major, "{{base}}": base, "{{site}}": SITE, "{{prefix}}": p,
         "{{used_by}}": " · ".join(esc(u) for u in sysm["used_by"]), "{{status}}": esc(sysm["status"]),
+        "{{fclass}}": esc(opt(sysm, "foundation_class", p)),
         "{{space_note}}": esc(opt(sysm, "space_note", "4px spacing steps, 8px corners, hairline borders, faint shadows.")),
     }
     for k, v in rep.items():

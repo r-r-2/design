@@ -1,0 +1,26 @@
+/* ---- Forms and messages ----
+   The landing page's question form sits on a grey card; fields are light panels with a navy edge on focus. */
+.pk-form { display: flex; flex-direction: column; gap: var(--pk-space-7); }
+.pk-form-top { display: flex; justify-content: space-between; align-items: center; }
+.pk-close { width: var(--pk-layout-tap); height: var(--pk-layout-tap); margin-right: -10px; border: 0; background: transparent; color: inherit;
+  font: inherit; font-size: var(--pk-size-cue); line-height: 1; cursor: pointer; }
+.pk-field { display: flex; flex-direction: column; gap: var(--pk-space-3); margin: 0; padding: 0; border: 0; }
+.pk-label { width: 100%; padding: 0; display: flex; justify-content: space-between; align-items: baseline; gap: var(--pk-space-3);
+  font-size: var(--pk-size-lede); font-weight: 600; }
+.pk-hint { font-size: var(--pk-size-small); font-weight: 400; opacity: 0.75; }
+.pk-req { color: var(--pk-danger); }
+.pk-input { width: 100%; min-height: 48px; padding: var(--pk-space-5) 14px; border: 2px solid var(--pk-line); border-radius: var(--pk-radius-md);
+  background: var(--pk-panel); color: var(--pk-ink); font: inherit; font-size: var(--pk-size-body); }
+textarea.pk-input { min-height: 76px; resize: vertical; }
+.pk-input::placeholder { color: var(--pk-muted); }
+.pk-input:focus { border-color: var(--pk-ink); outline: none; }
+.pk-error { margin: 0; color: var(--pk-danger); font-size: var(--pk-size-chip); font-weight: 600; }
+
+/* A short line about what just happened, on a card */
+.pk-notice { margin: 0; color: var(--pk-muted); font-size: var(--pk-size-small); }
+.pk-card:not(.is-scroll) .pk-notice { color: var(--pk-ink); opacity: 0.75; }
+
+/* Asking before something can't be undone */
+.pk-confirm { display: flex; flex-direction: column; gap: var(--pk-space-5); padding: var(--pk-space-7) var(--pk-space-8);
+  border-radius: var(--pk-radius-lg); background: var(--pk-panel); color: var(--pk-ink); }
+.pk-confirm p { margin: 0; font-size: var(--pk-size-body); font-weight: 500; }

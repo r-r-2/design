@@ -1,0 +1,17 @@
+<!--
+name: Controls
+group: Actions
+summary: Back, Pause and Skip: three equal outline buttons under the main button. Pause sits in the middle, lightly filled.
+rules:
+- Always these three, in this order, on work and rest cards. Warm up and cool down get one wide skip (is-one).
+- Icon and word together; the arrows point the way they move. Give Back and Skip an aria-label that says what they skip.
+- is-danger is only for the final yes in a confirm ("Delete").
+-->
+<div class="pk-card is-rest" style="min-height:0">
+  <div class="pk-controls">
+    <button class="pk-ctl" type="button" aria-label="Back to previous round"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+    <button class="pk-ctl is-pause" type="button"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg>Pause</button>
+    <button class="pk-ctl" type="button" aria-label="Skip this round">Skip<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="pk-controls is-one"><button class="pk-ctl" type="button">Skip to cool down<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div>
